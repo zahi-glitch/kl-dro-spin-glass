@@ -1,4 +1,4 @@
-"""Live data: today's portfolios and the virtual $10,000 (used by scripts/track.py and the app, section 5.2).
+"""Live data: today's portfolios and the virtual $10,000 (used by scripts/track.py and the web app).
 
 Educational tool, not investment advice.
 

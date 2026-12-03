@@ -51,7 +51,7 @@ spin-glass theory.
     adversary upweights.
   - *Live*: the virtual $10,000, the risk monitor, and every SQL query with its result.
 - **Python package** `evaria` and a **quickstart notebook**, for those who want the code.
-- **Educational desktop app** (`python -m evaria.app`): a tour from statistical mechanics to robust decisions.
+- **Two companion projects**: a [primer on quantitative risk](https://github.com/zahi-glitch/quant-risk-primer) and an [interactive tour from spin glasses to DRO](https://github.com/zahi-glitch/spin-glass-tour) (see [Related projects](#related-projects)).
 
 | module | what it is | results | code |
 |---|---|---|---|
@@ -59,10 +59,10 @@ spin-glass theory.
 | Credit risk | Vasicek / Basel IRB model, credit VaR and ES, importance sampling, C++ core | [`results/credit/`](results/credit/summary.md) | `credit.py`, `_credit.cpp` |
 | Robust portfolio | KL-robust portfolios, walk-forward backtest, speed against a conic solver | [`results/backtest/`](results/backtest/summary.md) | `dro.py`, `backtest.py` |
 | Live and SQL | virtual portfolio, daily risk monitor, SQL analytics on the records | [`paper_trading/`](paper_trading/analytics.md) | `live.py`, `analytics.py`, `sql/` |
-| Theory | the sup–inf duality behind the exact worst cases, and spin-glass simulations | tests | `model.py`, `gibbs.py`, `dual.py`, `primal.py`, `spinglass.py` |
+| Theory | the sup–inf duality behind the exact worst cases | tests | `model.py`, `gibbs.py`, `dual.py`, `primal.py` |
 
-131 automated tests check the duality, the risk and credit models against exact results, the SQL against
-pandas, and that every page of both apps renders.
+89 automated tests check the duality, the risk and credit models against exact results, the SQL against
+pandas, and that every page of the web app renders.
 
 ## Quick start
 
@@ -77,8 +77,7 @@ pytest                                         # the checks
 ```
 
 The C++ core of the credit module is built automatically when a C++ compiler is available (on a Mac:
-`xcode-select --install`); otherwise the same model runs in NumPy. For the educational desktop app:
-`pip install -e ".[app,live]"` and `python -m evaria.app`.
+`xcode-select --install`); otherwise the same model runs in NumPy.
 
 ## Risk measurement with model risk
 
@@ -247,23 +246,14 @@ the inf over two numbers (q, m) of the Parisi-type formula.
 In practice this turns a worst case over hundreds of day-weights into a minimisation over one or two
 numbers: exact (primal and dual agree to about 10⁻⁸ in the tests) and a few milliseconds per evaluation.
 
-## The educational desktop app
+## Related projects
 
-Each section opens with what we saw so far, what changes now, and the question it answers, and ends with
-two or three references.
+EVaRia is the product; two companion repositories cover the background:
 
-1. **What is a statistical-mechanics system?** Many simple parts, an energy, noise; energy and entropy
-   demos; free energy as an optimisation.
-2. **Order: Curie–Weiss.** A crowd makes up its mind on its own: phase transition, free-energy landscape,
-   hysteresis.
-3. **Disorder: spin glasses.** Random signs and frustration; SK (two replicas, Max-Cut) and the REM
-   (freezing, the entropy budget).
-4. **Memory: Hopfield networks.** Storage and retrieval; the same network as a restricted Boltzmann
-   machine; storage capacity and what is still open.
-5. **Robust decisions.** The worst case over a KL ball is a Gibbs tilt of the data; with mean–variance
-   risk the sup becomes a Parisi-type inf over (q, m), checked live against a direct solution.
-   - **5.1 Case study**: the results below, in plain words.
-   - **5.2 Live**: today's portfolios and the virtual $10,000, from the latest prices.
+| repository | for whom | what |
+|---|---|---|
+| [**Quantitative risk primer**](https://github.com/zahi-glitch/quant-risk-primer) | anyone learning risk management | five notebooks on real data: returns and fat tails, VaR / ES / EVaR and model risk, backtesting, portfolios, credit risk, with exercises |
+| [**From spin glasses to DRO**](https://github.com/zahi-glitch/spin-glass-tour) | the mathematically curious | an interactive desktop tour from statistical mechanics, spin glasses and Hopfield networks to the worst case over a KL ball, where the exact formulas used here come from |
 
 ## Repository layout
 
@@ -273,7 +263,6 @@ src/evaria/             risk.py                      VaR, ES, EVaR, model-risk v
                         dro.py, backtest.py          KL-robust worst cases, robust portfolio, case study
                         live.py, analytics.py        live tracking, risk monitor, records in SQLite
                         model.py, gibbs.py, dual.py, primal.py   the sup-inf duality behind the exact worst cases
-                        spinglass.py, app/           simulations and the educational desktop app
                         data/                        stock prices (PyPortfolioOpt, MIT)
 streamlit_app.py, webapp/                            the interactive app
 scripts/                risk_report.py, credit_report.py, backtest.py, speed_breakdown.py   reports
