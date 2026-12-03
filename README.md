@@ -5,9 +5,8 @@
   </picture>
 </p>
 
-<p align="center"><b>Risk under the worst plausible tilt.</b><br>
-Tail-risk, credit-risk and robust-portfolio models with exact large-deviation methods:<br>
-computed exactly, backtested, and tracked live every trading day.</p>
+<p align="center"><b>How bad can it get, and how sure are you?</b><br>
+Risk numbers with an honest margin for being wrong.</p>
 
 <p align="center">
   <a href="https://zahi-glitch.github.io/kl-dro-spin-glass/">Dashboard</a> ·
@@ -16,11 +15,24 @@ computed exactly, backtested, and tracked live every trading day.</p>
   <a href="#market-risk-with-model-risk">Results</a>
 </p>
 
-**EVaRia** is named after its signature measure, the entropic value-at-risk (**EVaR**): the worst average loss
-over every distribution within a relative-entropy (KL) budget of the data. The same worst case, an
-*exponential tilt* of the data, runs through everything here: model-risk bounds on VaR and Expected Shortfall,
-rare-event simulation for credit portfolios, and robust portfolios computed exactly by a Parisi-type dual from
-spin-glass theory.
+Every risk number is estimated from the past, and the past is short: a year of data holds only two or three
+truly bad days. EVaRia asks a sharper question than "how bad was the worst 1% of days?": **among all the
+worlds the data cannot rule out, which one hurts most?** It answers with one idea from large-deviation theory,
+tilting the past towards its bad days as far as the evidence allows, and computes the answer exactly.
+
+| if you… | EVaRia gives you |
+|---|---|
+| **set loss limits** (market risk) | tomorrow's value-at-risk and Expected Shortfall, plus a *model-risk margin*: how much higher they could be, given how little data there is |
+| **run a loan book** (credit risk) | the loss distribution, the Basel capital and what it misses, and the odds of a once-in-10,000-years loss, about 2,400× more efficiently than plain simulation |
+| **build a portfolio** | one dial for how much to trust past returns, from "chase the averages" (Markowitz) to "ignore them" (minimum variance) |
+| **need proof it works** | 28 years of backtests with the tests regulators use, and a robot that runs it on a virtual $10,000 every trading day |
+
+**Why trust it.** Every forecast uses only the data available at the time. The results show the failures too:
+standard VaR was exceeded 94 times where 69 were promised, and the robust portfolio is only modestly better than
+simpler ones. 89 automated tests check the code, the key formulas against exact answers.
+
+*The name:* **EVaR**, the entropic value-at-risk, is the worst average loss within a relative-entropy budget of
+the data; the same exponential tilt runs through everything here.
 
 > **For risk practitioners**
 >
@@ -231,6 +243,13 @@ tracking is meant to prevent); possible improvements are listed below.
   not mean "exposed to rising rates".
 - **Choose ρ by validation** instead of fixing it: ρ is how much to distrust past returns, and the backtest
   shows it moves the portfolio from Markowitz to minimum variance.
+- **Hierarchical model risk (GREM-type duals)**: the sequel paper (Sebastiani and Schmidt, 2024) solves the
+  same problem with *nested* relative-entropy budgets, one per level of a hierarchy, and a Parisi-type dual with
+  ordered parameters m₁ ≤ … ≤ mₙ. Applied here: separate distrust budgets for the economy and for individual
+  borrowers in credit, or for volatility regimes and for days within them in market risk. Whether it helps is an
+  empirical question; the test plan is to calibrate each level's budget from its own sample size before looking
+  at results, then compare against the single budget at equal average capital (coverage tests and the
+  Fissler–Ziegel score for VaR and ES jointly) and, for credit, in a simulation study where the true model is known.
 - **Machine-learning return forecasts** as inputs, with the robust portfolio deciding how much to trust
   them: developed in a separate capstone project.
 
