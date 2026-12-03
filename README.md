@@ -14,6 +14,8 @@ fast, and backtested on 28 years of US stocks. The exact formulas come from stat
 >   2008 alone; volatility filtering fixes the timing (4 in 2008), and the model-risk bound fixes the level.
 > - **Portfolios**: the same worst case gives a KL-robust portfolio: Sharpe ratio 1.00 vs 0.94–0.95 for
 >   Markowitz and minimum variance over 26 years, computed 60–70× faster than with a generic conic solver.
+> - **Live**: a daily risk monitor (VaR and ES for the next day, exceptions counted as they happen) and
+>   SQL analytics on the records of a virtual portfolio, updated every weekday by a GitHub Actions robot.
 > - **Try it**: [`notebooks/risk_quickstart.ipynb`](notebooks/risk_quickstart.ipynb), from returns to
 >   backtested forecasts in a few cells.
 
@@ -23,10 +25,11 @@ fast, and backtested on 28 years of US stocks. The exact formulas come from stat
 |---|---|---|
 | Risk measurement | daily VaR, Expected Shortfall and EVaR with a model-risk (KL-robust) version, backtested | below, `results/risk/`, `notebooks/` |
 | Portfolio case study | KL-robust portfolios on real US stock prices, 1990–2018, with an honest reading | below, `results/backtest/` |
-| Live tracking | a virtual $10,000 followed every weekday by a GitHub robot, with a weekly report | `paper_trading/`, Issues |
+| Live tracking | a virtual $10,000 followed every weekday by a GitHub robot, with a daily risk monitor and a weekly report | `paper_trading/`, Issues |
+| SQL analytics | performance, drawdowns, market capture, concentration and risk exceptions, as SQL queries on the robot's records | `sql/`, [`paper_trading/analytics.md`](paper_trading/analytics.md) |
 | Python package | the risk measures, the robust portfolio, and the duality behind them, checked against each other | `src/tapdual/` |
 | Desktop app | an educational tour from statistical mechanics to robust decisions, with live simulations | `python -m tapdual.app` |
-| Tests | about 100 automated checks: duality, risk, backtest, simulations, app | `tests/` |
+| Tests | 110 automated checks: duality, risk, backtest, SQL against pandas, simulations, app | `tests/` |
 
 ## Quick start
 
@@ -123,10 +126,31 @@ Data: [PyPortfolioOpt test prices](src/tapdual/data/README.md), MIT licence.
 
 A virtual $10,000 was invested at the close of 14 October 2026 in each strategy and in two benchmarks
 (US stocks, 60/40 stocks/bonds), on nine ETFs, one per asset class. The workflow
-`.github/workflows/paper-trading.yml` runs `scripts/track.py` every weekday after the US close: it updates
-`paper_trading/virtual_report.md` and `virtual_values.csv` and, once a month, logs the portfolios to
-`paper_trading/log.csv`. A weekly report is posted as an Issue. Educational, no real money, not investment
-advice.
+`.github/workflows/paper-trading.yml` runs `scripts/track.py` every weekday after the US close. It keeps
+the records in `paper_trading/` as CSV files in long format (values, holdings and fund prices at each
+close, and the risk forecasts), updates the report, and once a month logs the portfolios to `log.csv`. A
+weekly report is posted as an Issue. Educational, no real money, not investment advice.
+
+- **Risk monitor** ([`virtual_report.md`](paper_trading/virtual_report.md)): every evening, each portfolio's
+  VaR 99%, Expected Shortfall 97.5% and model-risk ES for the next trading day, from its current holdings and
+  the last 250 days (filtered historical simulation), and how often the VaR has been exceeded since the start.
+  Every forecast is stored with the loss that followed (`risk_forecasts.csv`), so the backtest builds up live.
+- **SQL analytics** ([`analytics.md`](paper_trading/analytics.md)): `src/tapdual/analytics.py` loads the
+  records into SQLite and the queries in [`sql/`](sql) answer one question each, with window functions for
+  returns, running peaks and month ends: performance and drawdowns, behaviour on the market's up and down days,
+  monthly returns, concentration (effective number of holdings), the funds that moved, and the risk exceptions.
+  Each query is tested against the same computation in pandas.
+
+```sql
+-- sql/vs_market.sql (excerpt): how much of the market's average fall does each portfolio take on?
+SELECT d.strategy,
+       100.0 * AVG(CASE WHEN m.mkt < 0 THEN d.ret END) / AVG(CASE WHEN m.mkt < 0 THEN m.mkt END) AS downside_capture_pct
+FROM daily AS d JOIN market AS m USING (date)
+GROUP BY d.strategy;
+```
+
+In the first seven weeks, the robust portfolio took on about 2% of the market's average fall on down days,
+against 54% for the 60/40 benchmark, and almost none of its rises either: it barely moved with stocks.
 
 **What the first weeks show.** Like minimum variance, the robust portfolio holds about three quarters in
 one fund of medium-term US government bonds (IEF). In the stock sell-off of 5 November it did not move
@@ -138,14 +162,12 @@ tracking is meant to prevent); possible improvements are listed below.
 ## Next steps
 
 - **Cap each fund** (for example at 40%) so that low volatility cannot turn into a bet on a single asset.
-- **Measure concentration, not only volatility**: report the risk contribution of each fund and the
-  sensitivity to interest rates alongside the return statistics.
+- **Measure concentration, not only volatility**: the effective number of holdings is now reported; add each
+  fund's risk contribution and the sensitivity to interest rates.
 - **Broaden the safe assets**: inflation-linked bonds (TIP) or short-term Treasuries, so that "safe" does
   not mean "exposed to rising rates".
 - **Choose ρ by validation** instead of fixing it: ρ is how much to distrust past returns, and the backtest
   shows it moves the portfolio from Markowitz to minimum variance.
-- **Risk-aware live report**: add the daily VaR, ES and model-risk bounds of `risk.py` to the virtual
-  portfolio, with the exceptions counted as the run goes on.
 - **Machine-learning return forecasts** as inputs, with the robust portfolio deciding how much to trust
   them: developed in a separate capstone project.
 
@@ -184,12 +206,14 @@ two or three references.
 ```
 src/tapdual/            model, gibbs, dual, primal   the duality (sup and Parisi-type inf)
                         dro.py                       KL-robust worst cases on data
-                        backtest.py, live.py         case study, live tracking
+                        backtest.py, live.py         case study, live tracking and risk monitor
+                        analytics.py                 the records in SQLite, for the queries in sql/
                         risk.py                      VaR, ES, EVaR, model-risk versions, backtests
                         spinglass.py                 Curie–Weiss, Hopfield, SK, REM simulations
                         app/                         the desktop app, one file per section (s1_ ... s5_)
                         data/                        stock prices (PyPortfolioOpt, MIT)
 notebooks/              risk_quickstart.ipynb
+sql/                    analytics queries on the paper-trading records
 scripts/                backtest.py, risk_report.py, track.py
 results/                case study (backtest/) and risk report (risk/)
 paper_trading/          the robot's records

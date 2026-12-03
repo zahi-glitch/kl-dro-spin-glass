@@ -17,7 +17,7 @@ import json
 import math
 import os
 import threading
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import date
 from pathlib import Path
 
@@ -168,6 +168,7 @@ class Virtual:
     weights_now: dict            # strategy name -> current weights (after drift)
     rebalances: int              # number of monthly rebalances after the start
     tickers: list
+    weights_path: dict = field(default_factory=dict)   # strategy name -> weights at each close (days x assets)
 
 
 def load_virtual():
@@ -205,7 +206,7 @@ def simulate(prices, start: date, capital: float) -> Virtual:
     if s < WINDOW:
         raise RuntimeError("not enough price history before the start day")
     R = 100.0 * (P[1:] / P[:-1] - 1.0)               # R[k] = return from day k to day k+1, in %
-    values, weights_now, n_reb = {}, {}, 0
+    values, weights_now, weights_path, n_reb = {}, {}, {}, 0
     tickers = list(prices.columns)
     plans = [(st.name, st.weights) for st in STRATEGIES]
     for name, mix in BENCHMARKS.items():
@@ -213,7 +214,7 @@ def simulate(prices, start: date, capital: float) -> Virtual:
             fixed = np.array([mix.get(t, 0.0) for t in tickers])
             plans.append((name, lambda R, w=fixed: w))
     for k, (name, weights_of) in enumerate(plans):
-        shares, v, path = None, capital, []
+        shares, v, path, wpath = None, capital, [], []
         for i in range(s, len(days)):
             if shares is not None:
                 v = float(shares @ P[i])
@@ -225,6 +226,52 @@ def simulate(prices, start: date, capital: float) -> Virtual:
                 if i > s and k == 0:
                     n_reb += 1
             path.append(v)
+            wpath.append(shares * P[i] / float(shares @ P[i]))
         values[name] = np.array(path)
+        weights_path[name] = np.array(wpath)
         weights_now[name] = shares * P[-1] / float(shares @ P[-1])
-    return Virtual(start, capital, days[s:], values, weights_now, n_reb, list(prices.columns))
+    return Virtual(start, capital, days[s:], values, weights_now, n_reb, list(prices.columns), weights_path)
+
+
+# --------------------------------------------------------------------------- live risk monitor
+RISK_COLUMNS = ["var99", "var99_filtered", "es975_filtered", "robust_es975_filtered"]
+
+
+def risk_monitor(prices, v: Virtual, window: int = 250):
+    """One-day-ahead risk forecasts for every virtual portfolio, and what happened next.
+
+    At the close of each day, with that day's holdings w, the losses the portfolio *would* have had over the
+    last `window` days are l = -R w (historical simulation of the current holdings). From them:
+      var99                   historical VaR 99%
+      var99_filtered          VaR 99% after rescaling the window by tomorrow's EWMA volatility
+      es975_filtered          Expected Shortfall 97.5%, filtered
+      robust_es975_filtered   the worst ES over a KL ball around the filtered window (model risk)
+    `loss` is the next day's realised market loss of those holdings (NaN for the latest forecast).
+    Only data up to the close of the forecast day is used. Losses in % of portfolio value.
+    """
+    import pandas as pd
+
+    from .risk import ewma_volatility, es, rho_confidence, robust_es, var
+
+    P = prices.to_numpy(dtype=float)
+    days = [d.date() for d in prices.index]
+    s = days.index(v.start)
+    r = 100.0 * (P[1:] / P[:-1] - 1.0)            # r[k] = return from day k to day k+1, in %
+    if s < 2 * window:
+        raise RuntimeError("not enough price history before the start day for the risk monitor")
+    rho = rho_confidence(window)
+    rows = []
+    for name, W in v.weights_path.items():
+        for j, w in enumerate(W):
+            i = s + j                                 # forecast made at the close of day i, for day i + 1
+            L2 = -r[i - 2 * window:i] @ w             # 2 windows of losses arriving on days up to i
+            hist = L2[-window:]
+            sig = ewma_volatility(np.append(L2, 0.0), init=window)   # sig[-1]: tomorrow's volatility
+            filt = hist / sig[-window - 1:-1] * sig[-1]
+            loss = float(-(r[i] @ w)) if i < len(r) else float("nan")
+            rows.append({"as_of": days[i].isoformat(),
+                         "for_date": days[i + 1].isoformat() if i + 1 < len(days) else "",
+                         "strategy": name, "var99": var(hist, 0.99), "var99_filtered": var(filt, 0.99),
+                         "es975_filtered": es(filt, 0.975), "robust_es975_filtered": robust_es(filt, 0.975, rho),
+                         "loss": loss})
+    return pd.DataFrame(rows)
