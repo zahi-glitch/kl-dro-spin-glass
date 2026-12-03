@@ -1,7 +1,8 @@
-# kl-dro-spin-glass: model-risk-aware VaR, Expected Shortfall and robust portfolios
+# kl-dro-spin-glass: quantitative risk models with exact large-deviation methods
 
-Risk measures that account for the uncertainty in the data they are estimated from, computed exactly and
-fast, and backtested on 28 years of US stocks. The exact formulas come from statistical mechanics.
+Market risk with model risk (VaR, Expected Shortfall, EVaR), credit portfolio risk with rare-event
+simulation, and robust portfolios: computed exactly and fast, and backtested. The methods come from large
+deviations and statistical mechanics.
 
 > **For risk practitioners**
 >
@@ -12,6 +13,10 @@ fast, and backtested on 28 years of US stocks. The exact formulas come from stat
 >   Christoffersen, Basel traffic light, and Acerbi–Székely for ES.
 > - **What the backtest shows**: historical VaR 99% is exceeded 94 times where 69 were expected, 16 times in
 >   2008 alone; volatility filtering fixes the timing (4 in 2008), and the model-risk bound fixes the level.
+> - **Credit portfolio risk**: the Gaussian one-factor (Vasicek) model behind Basel IRB, checked against the
+>   IRB formula; credit VaR / ES of a 500-loan book with a concentration add-on; rare losses by importance
+>   sampling (exponential tilting), 2,400× less variance than plain Monte Carlo at the 99.99% level, with a
+>   C++ simulation core (pybind11).
 > - **Portfolios**: the same worst case gives a KL-robust portfolio: Sharpe ratio 1.00 vs 0.94–0.95 for
 >   Markowitz and minimum variance over 26 years; with the exact dual, the robust backtest runs more than
 >   60× faster than with a generic conic solver ([benchmark](results/backtest/speed_breakdown.md)).
@@ -25,12 +30,13 @@ fast, and backtested on 28 years of US stocks. The exact formulas come from stat
 | part | what it is | where |
 |---|---|---|
 | Risk measurement | daily VaR, Expected Shortfall and EVaR with a model-risk (KL-robust) version, backtested | below, `results/risk/`, `notebooks/` |
+| Credit portfolio risk | Vasicek / Basel IRB model, credit VaR and ES, importance sampling, C++ core | below, `results/credit/` |
 | Portfolio case study | KL-robust portfolios on real US stock prices, 1990–2018, with an honest reading | below, `results/backtest/` |
 | Live tracking | a virtual $10,000 followed every weekday by a GitHub robot, with a daily risk monitor and a weekly report | `paper_trading/`, Issues |
 | SQL analytics | performance, drawdowns, market capture, concentration and risk exceptions, as SQL queries on the robot's records | `sql/`, [`paper_trading/analytics.md`](paper_trading/analytics.md) |
 | Python package | the risk measures, the robust portfolio, and the duality behind them, checked against each other | `src/tapdual/` |
 | Desktop app | an educational tour from statistical mechanics to robust decisions, with live simulations | `python -m tapdual.app` |
-| Tests | 110 automated checks: duality, risk, backtest, SQL against pandas, simulations, app | `tests/` |
+| Tests | 124 automated checks: duality, risk, credit (against exact results), backtest, SQL against pandas, app | `tests/` |
 
 ## Quick start
 
@@ -39,10 +45,12 @@ python3 -m venv .venv && source .venv/bin/activate
 pip install -e ".[notebooks,test]"
 jupyter lab notebooks/risk_quickstart.ipynb    # risk measures and backtests, about 30 seconds
 python scripts/risk_report.py                  # the full 28-year risk report, about 2 minutes
+python scripts/credit_report.py                # credit portfolio risk, about 5 minutes
 pytest                                         # the checks
 ```
 
-For the educational app: `pip install -e ".[app,live]"` and `python -m tapdual.app`.
+The C++ core of the credit module is built automatically when a C++ compiler is available (on a Mac:
+`xcode-select --install`); otherwise the same model runs in NumPy. For the educational app: `pip install -e ".[app,live]"` and `python -m tapdual.app`.
 
 ## Risk measurement with model risk
 
@@ -79,6 +87,29 @@ How to read it:
 
 Full tables and the sensitivity in ρ: [`results/risk/summary.md`](results/risk/summary.md). Reproduce with
 `python scripts/risk_report.py` (about 2 minutes).
+
+## Credit portfolio risk: Basel IRB and rare losses
+
+Obligor *i* defaults when its asset value √ρᵢ Z + √(1−ρᵢ) εᵢ falls below Φ⁻¹(PDᵢ), with Z the common
+economic factor: the Gaussian one-factor model behind the Basel IRB formula (`src/tapdual/credit.py`).
+
+- **Check against Basel IRB.** For portfolios of 5,000 equal loans the simulated 99.9% unexpected loss matches
+  the IRB capital formula across ratings (PD 1%: 5.93% simulated vs 5.86% formula), as it should: the formula
+  is the limit of infinitely many small loans.
+- **A 500-loan corporate book** (AA to CCC, unequal sizes): expected loss 0.67%, VaR 99.9% 5.94%,
+  ES 99.9% 7.15%. The IRB formula gives 5.58%: the 0.36% gap is the name-concentration add-on it misses.
+- **Rare losses by exponential tilting** (Glasserman and Li, 2005). To estimate the probability of a loss
+  seen once in 10,000 years, shift the economy into a recession and tilt each default probability so that
+  the loss becomes typical, then reweight by the likelihood ratio. This is Cramér's change of measure from
+  large deviations, the same Gibbs tilt as the KL worst case above. Result: 1–2% relative error from 20,000
+  scenarios where plain Monte Carlo is still off by 64%, a variance reduction of about 2,400. Tested against
+  the exact tail probability of a homogeneous portfolio.
+- **C++ core** (`src/tapdual/_credit.cpp`, pybind11): 21× faster than the vectorised NumPy reference for the
+  tilted simulation, where every scenario solves its own saddle-point equation.
+
+![rare events](results/credit/rare_events.png)
+
+Full report: [`results/credit/summary.md`](results/credit/summary.md).
 
 ## Case study: KL-robust portfolios on 28 years of US stocks
 
@@ -213,13 +244,14 @@ src/tapdual/            model, gibbs, dual, primal   the duality (sup and Parisi
                         backtest.py, live.py         case study, live tracking and risk monitor
                         analytics.py                 the records in SQLite, for the queries in sql/
                         risk.py                      VaR, ES, EVaR, model-risk versions, backtests
+                        credit.py, _credit.cpp       credit portfolio model, importance sampling, C++ core
                         spinglass.py                 Curie–Weiss, Hopfield, SK, REM simulations
                         app/                         the desktop app, one file per section (s1_ ... s5_)
                         data/                        stock prices (PyPortfolioOpt, MIT)
 notebooks/              risk_quickstart.ipynb
 sql/                    analytics queries on the paper-trading records
-scripts/                backtest.py, risk_report.py, track.py
-results/                case study (backtest/) and risk report (risk/)
+scripts/                backtest.py, risk_report.py, credit_report.py, speed_breakdown.py, track.py
+results/                case study (backtest/), risk report (risk/), credit report (credit/)
 paper_trading/          the robot's records
 tests/
 ```
