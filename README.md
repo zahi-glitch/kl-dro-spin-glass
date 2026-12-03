@@ -1,54 +1,80 @@
-# kl-dro-spin-glass
+# kl-dro-spin-glass: model-risk-aware VaR, Expected Shortfall and robust portfolios
 
-From statistical mechanics to robust optimisation: the Parisi-type dual of a KL-constrained sup, an
-educational desktop app, and a robust-portfolio case study on 28 years of real stock data.
+Risk measures that account for the uncertainty in the data they are estimated from, computed exactly and
+fast, and backtested on 28 years of US stocks. The exact formulas come from statistical mechanics.
 
-## The idea
-
-Free energies are a **sup** over probability measures; the Parisi formula is an **inf**. In REM-type
-approximations of TAP free energies ([KSS23](https://doi.org/10.1088/1751-8121/acdf30)) the two are Lagrange
-duals, and the Parisi parameter m is the price of an entropy budget. That is exactly how KL-robust
-optimisation prices distrust in data: an adversary may reweight the data within a relative-entropy budget
-ρ, and the worst case is a Gibbs measure. For a non-linear risk such as mean–variance, the worst case is
-the inf over two numbers (q, m) of the Parisi-type formula.
+> **For risk practitioners**
+>
+> - **What it computes**: daily VaR and Expected Shortfall (historical and volatility-filtered), EVaR, and
+>   **model-risk versions**: the worst VaR / ES over all loss distributions within a KL-divergence ball
+>   around the data, i.e. how wrong the estimate could be given a one-year window. Exact, not simulated.
+> - **How it is checked**: one-day-ahead forecasts over 1991–2018 with the standard backtests: Kupiec,
+>   Christoffersen, Basel traffic light, and Acerbi–Székely for ES.
+> - **What the backtest shows**: historical VaR 99% is exceeded 94 times where 69 were expected, 16 times in
+>   2008 alone; volatility filtering fixes the timing (4 in 2008), and the model-risk bound fixes the level.
+> - **Portfolios**: the same worst case gives a KL-robust portfolio: Sharpe ratio 1.00 vs 0.94–0.95 for
+>   Markowitz and minimum variance over 26 years, computed 60–70× faster than with a generic conic solver.
+> - **Try it**: [`notebooks/risk_quickstart.ipynb`](notebooks/risk_quickstart.ipynb), from returns to
+>   backtested forecasts in a few cells.
 
 ## What is here
 
 | part | what it is | where |
 |---|---|---|
-| Python package | both sides of the duality, checked against each other; the robust portfolio; spin-glass simulations | `src/tapdual/` |
-| Desktop app | an educational tour in five sections, with live simulations and a glossary with formulas | `python -m tapdual.app` |
-| Case study | KL-robust portfolios on real US stock prices, 1990–2018, with an honest reading | below, `results/backtest/` |
-| Risk measurement | daily VaR, Expected Shortfall and EVaR with a model-risk (KL-robust) version, backtested | below, `results/risk/` |
+| Risk measurement | daily VaR, Expected Shortfall and EVaR with a model-risk (KL-robust) version, backtested | below, `results/risk/`, `notebooks/` |
+| Portfolio case study | KL-robust portfolios on real US stock prices, 1990–2018, with an honest reading | below, `results/backtest/` |
 | Live tracking | a virtual $10,000 followed every weekday by a GitHub robot, with a weekly report | `paper_trading/`, Issues |
-| Tests | about 100 automated checks: duality, simulations, backtest, risk, app | `tests/` |
+| Python package | the risk measures, the robust portfolio, and the duality behind them, checked against each other | `src/tapdual/` |
+| Desktop app | an educational tour from statistical mechanics to robust decisions, with live simulations | `python -m tapdual.app` |
+| Tests | about 100 automated checks: duality, risk, backtest, simulations, app | `tests/` |
 
 ## Quick start
 
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
-pip install -e ".[app,live,test]"
-python -m tapdual.app          # the app
-pytest                         # the checks
+pip install -e ".[notebooks,test]"
+jupyter lab notebooks/risk_quickstart.ipynb    # risk measures and backtests, about 30 seconds
+python scripts/risk_report.py                  # the full 28-year risk report, about 2 minutes
+pytest                                         # the checks
 ```
 
-## The app
+For the educational app: `pip install -e ".[app,live]"` and `python -m tapdual.app`.
 
-Each section opens with what we saw so far, what changes now, and the question it answers, and ends with
-two or three references.
+## Risk measurement with model risk
 
-1. **What is a statistical-mechanics system?** Many simple parts, an energy, noise; energy and entropy
-   demos; free energy as an optimisation.
-2. **Order: Curie–Weiss.** A crowd makes up its mind on its own: phase transition, free-energy landscape,
-   hysteresis.
-3. **Disorder: spin glasses.** Random signs and frustration; SK (two replicas, Max-Cut) and the REM
-   (freezing, the entropy budget).
-4. **Memory: Hopfield networks.** Storage and retrieval; the same network as a restricted Boltzmann
-   machine; storage capacity and what is still open.
-5. **Robust decisions.** The worst case over a KL ball is a Gibbs tilt of the data; with mean–variance
-   risk the sup becomes a Parisi-type inf over (q, m), checked live against a direct solution.
-   - **5.1 Case study**: the results below, in plain words.
-   - **5.2 Live**: today's portfolios and the virtual $10,000, from the latest prices.
+The worst-case mean over a ball of radius log(1/(1−α)) is the **entropic
+value-at-risk** (EVaR), an upper bound on Expected Shortfall; and the worst VaR or ES over a small ball around
+the data is a **model-risk** version of the standard measures (as in Glasserman and Xu, *Robust risk
+measurement and model risk*, Quantitative Finance 2014). Both are computed exactly: robust VaR by a Bernoulli
+equation, robust ES by a minimax swap and the same one-dimensional dual (`src/tapdual/risk.py`).
+
+Daily forecasts for the equal-weight portfolio, 1990–2018, each from the previous 250 days, backtested
+with the tests risk teams use (Kupiec, Christoffersen, Basel traffic light, Acerbi–Székely for ES):
+
+| VaR 99% method | exceptions (target 69) | in 2008 | clustering | ES 97.5%: Z2 (0 = right) |
+|---|---|---|---|---|
+| historical simulation | 94 | 16 | rejected | 0.29 |
+| historical + robust (KL) | 27 | 4 | rejected | −0.43 |
+| filtered by EWMA volatility | 90 | 4 | borderline (p = 0.02) | 0.12 |
+| filtered + robust (KL) | 25 | 1 | rejected | −0.46 |
+
+![crisis](results/risk/crisis.png)
+
+How to read it:
+
+- **Historical simulation underestimates risk and reacts late**: a staircase that lagged the 2008 crash,
+  with 16 exceptions that year instead of about 2.5.
+- **Volatility filtering fixes the timing** (16 → 4 exceptions in 2008, no 250-day window in the Basel red
+  zone), not the level.
+- **The KL-robust adjustment fixes the level, and shows how little one year of data says about the tail.**
+  With 250 days, VaR 99% is the third-worst day of the year; at a 95% confidence radius the model-risk bound
+  is the worst day, which is too conservative (27 exceptions). A tenth of that radius (the second-worst day)
+  gives the right rate (57–59 exceptions, Kupiec test passed).
+- **Limit**: no distribution in the ball can put weight beyond the worst loss in the window; historical
+  methods cannot imagine a crash worse than the ones they have seen.
+
+Full tables and the sensitivity in ρ: [`results/risk/summary.md`](results/risk/summary.md). Reproduce with
+`python scripts/risk_report.py` (about 2 minutes).
 
 ## Case study: KL-robust portfolios on 28 years of US stocks
 
@@ -93,42 +119,6 @@ Full tables, crises and sensitivities: [`results/backtest/summary.md`](results/b
 Reproduce with `pip install -e ".[backtest]"` and `python scripts/backtest.py` (about 10 minutes).
 Data: [PyPortfolioOpt test prices](src/tapdual/data/README.md), MIT licence.
 
-## Risk measurement with model risk
-
-The same KL ball measures risk. The worst-case mean over a ball of radius log(1/(1−α)) is the **entropic
-value-at-risk** (EVaR), an upper bound on Expected Shortfall; and the worst VaR or ES over a small ball around
-the data is a **model-risk** version of the standard measures (as in Glasserman and Xu, *Robust risk
-measurement and model risk*, Quantitative Finance 2014). Both are computed exactly: robust VaR by a Bernoulli
-equation, robust ES by a minimax swap and the same one-dimensional dual (`src/tapdual/risk.py`).
-
-Daily forecasts for the equal-weight portfolio, 1990–2018, each from the previous 250 days, backtested
-with the tests risk teams use (Kupiec, Christoffersen, Basel traffic light, Acerbi–Székely for ES):
-
-| VaR 99% method | exceptions (target 69) | in 2008 | clustering | ES 97.5%: Z2 (0 = right) |
-|---|---|---|---|---|
-| historical simulation | 94 | 16 | rejected | 0.29 |
-| historical + robust (KL) | 27 | 4 | rejected | −0.43 |
-| filtered by EWMA volatility | 90 | 4 | borderline (p = 0.02) | 0.12 |
-| filtered + robust (KL) | 25 | 1 | rejected | −0.46 |
-
-![crisis](results/risk/crisis.png)
-
-How to read it:
-
-- **Historical simulation underestimates risk and reacts late**: a staircase that lagged the 2008 crash,
-  with 16 exceptions that year instead of about 2.5.
-- **Volatility filtering fixes the timing** (16 → 4 exceptions in 2008, no 250-day window in the Basel red
-  zone), not the level.
-- **The KL-robust adjustment fixes the level, and shows how little one year of data says about the tail.**
-  With 250 days, VaR 99% is the third-worst day of the year; at a 95% confidence radius the model-risk bound
-  is the worst day, which is too conservative (27 exceptions). A tenth of that radius (the second-worst day)
-  gives the right rate (57–59 exceptions, Kupiec test passed).
-- **Limit**: no distribution in the ball can put weight beyond the worst loss in the window; historical
-  methods cannot imagine a crash worse than the ones they have seen.
-
-Full tables and the sensitivity in ρ: [`results/risk/summary.md`](results/risk/summary.md). Reproduce with
-`python scripts/risk_report.py` (about 2 minutes).
-
 ## Live tracking
 
 A virtual $10,000 was invested at the close of 14 October 2026 in each strategy and in two benchmarks
@@ -159,6 +149,36 @@ tracking is meant to prevent); possible improvements are listed below.
 - **Machine-learning return forecasts** as inputs, with the robust portfolio deciding how much to trust
   them: developed in a separate capstone project.
 
+## Why it is exact and fast: the statistical-mechanics connection
+
+A worst case over a KL ball is a **sup** over probability measures, like a free energy in statistical
+mechanics; the Parisi formula of spin-glass theory is an **inf**. In REM-type approximations of TAP free
+energies ([KSS23](https://doi.org/10.1088/1751-8121/acdf30)) the two are Lagrange duals, and the Parisi parameter m is the price of an entropy budget. That is exactly how KL-robust
+optimisation prices distrust in data: an adversary may reweight the data within a relative-entropy budget
+ρ, and the worst case is a Gibbs measure. For a non-linear risk such as mean–variance, the worst case is
+the inf over two numbers (q, m) of the Parisi-type formula.
+
+In practice this turns a worst case over hundreds of day-weights into a minimisation over one or two
+numbers: exact (primal and dual agree to about 10⁻⁸ in the tests) and a few milliseconds per evaluation.
+
+## The app
+
+Each section opens with what we saw so far, what changes now, and the question it answers, and ends with
+two or three references.
+
+1. **What is a statistical-mechanics system?** Many simple parts, an energy, noise; energy and entropy
+   demos; free energy as an optimisation.
+2. **Order: Curie–Weiss.** A crowd makes up its mind on its own: phase transition, free-energy landscape,
+   hysteresis.
+3. **Disorder: spin glasses.** Random signs and frustration; SK (two replicas, Max-Cut) and the REM
+   (freezing, the entropy budget).
+4. **Memory: Hopfield networks.** Storage and retrieval; the same network as a restricted Boltzmann
+   machine; storage capacity and what is still open.
+5. **Robust decisions.** The worst case over a KL ball is a Gibbs tilt of the data; with mean–variance
+   risk the sup becomes a Parisi-type inf over (q, m), checked live against a direct solution.
+   - **5.1 Case study**: the results below, in plain words.
+   - **5.2 Live**: today's portfolios and the virtual $10,000, from the latest prices.
+
 ## Repository layout
 
 ```
@@ -169,6 +189,7 @@ src/tapdual/            model, gibbs, dual, primal   the duality (sup and Parisi
                         spinglass.py                 Curie–Weiss, Hopfield, SK, REM simulations
                         app/                         the desktop app, one file per section (s1_ ... s5_)
                         data/                        stock prices (PyPortfolioOpt, MIT)
+notebooks/              risk_quickstart.ipynb
 scripts/                backtest.py, risk_report.py, track.py
 results/                case study (backtest/) and risk report (risk/)
 paper_trading/          the robot's records
