@@ -2,8 +2,8 @@ import numpy as np
 import pytest
 from scipy.optimize import brentq, minimize
 
-from tapdual import Model, Quadrature, fixed_point_q, solve_dual
-from tapdual.dro import load_returns, worst_case_mean_variance
+from evaria import Model, Quadrature, fixed_point_q, solve_dual
+from evaria.dro import load_returns, worst_case_mean_variance
 
 LOG2 = np.log(2.0)
 LOSSES = -load_returns()
@@ -74,7 +74,7 @@ def test_linear_rem_threshold():
 def test_linear_kl_dro_primal_equals_dual():
     """Worst-case mean over a KL ball: Gibbs tilt (sup) = inf over the temperature lambda."""
     from scipy.optimize import minimize_scalar
-    from tapdual.dro import load_returns, worst_case_mean, worst_case_mean_dual
+    from evaria.dro import load_returns, worst_case_mean, worst_case_mean_dual
     losses = -load_returns()
     for rho in (0.01, 0.1, 0.5, 2.0):
         r = worst_case_mean(losses, rho)

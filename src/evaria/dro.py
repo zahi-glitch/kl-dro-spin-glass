@@ -30,7 +30,7 @@ STOCKS = ["AAPL", "GE", "AMD", "WMT", "BAC", "T", "XOM", "BBY", "PFE", "JPM"]   
 def load_returns(days: int = 756) -> np.ndarray:
     """Daily returns in % of an equal-weight portfolio of the 10 stocks (rebalanced daily), last `days` days.
 
-    Real data: adjusted closes from tapdual/data/stock_prices.csv (PyPortfolioOpt, MIT); the default 756 days
+    Real data: adjusted closes from evaria/data/stock_prices.csv (PyPortfolioOpt, MIT); the default 756 days
     run from April 2015 to April 2018.
     """
     with PRICES.open() as f:

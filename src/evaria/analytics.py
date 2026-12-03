@@ -69,8 +69,8 @@ def tables(con) -> set:
     return {r[0] for r in con.execute("SELECT name FROM sqlite_master WHERE type = 'table'")}
 
 
-def query(con, file: str) -> pd.DataFrame:
-    return pd.read_sql_query((SQL / file).read_text(), con)
+def query(con, file: str, sql_dir: Path = SQL) -> pd.DataFrame:
+    return pd.read_sql_query((Path(sql_dir) / file).read_text(), con)
 
 
 def _md_table(df: pd.DataFrame) -> str:
@@ -90,7 +90,7 @@ def report(records: Path = RECORDS) -> str:
     have = tables(con)
     parts = ["# Analytics", "",
              "Questions about the virtual portfolios, answered in SQL on the robot's records "
-             "(`src/tapdual/analytics.py` loads them into SQLite; the queries are in [`sql/`](../sql)). "
+             "(`src/evaria/analytics.py` loads them into SQLite; the queries are in [`sql/`](../sql)). "
              "Updated automatically on weekdays. Educational, no real money.", ""]
     for file, title, question, needs in QUERIES:
         if not needs <= have:

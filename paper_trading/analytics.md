@@ -1,6 +1,6 @@
 # Analytics
 
-Questions about the virtual portfolios, answered in SQL on the robot's records (`src/tapdual/analytics.py` loads them into SQLite; the queries are in [`sql/`](../sql)). Updated automatically on weekdays. Educational, no real money.
+Questions about the virtual portfolios, answered in SQL on the robot's records (`src/evaria/analytics.py` loads them into SQLite; the queries are in [`sql/`](../sql)). Updated automatically on weekdays. Educational, no real money.
 
 ## Performance since the start
 

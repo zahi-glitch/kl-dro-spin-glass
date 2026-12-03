@@ -1,4 +1,4 @@
-"""Start the desktop app:  python -m tapdual.app"""
+"""Start the desktop app:  python -m evaria.app"""
 import sys
 
 

@@ -15,8 +15,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-import tapdual.backtest as bt
-from tapdual.backtest import DATA, FULL_HISTORY, Strategy, backtest
+import evaria.backtest as bt
+from evaria.backtest import DATA, FULL_HISTORY, Strategy, backtest
 
 GAMMA, RHO, TAU, REBALANCES = 0.05, 0.05, 0.1, 24
 OUT = Path(__file__).resolve().parents[1] / "results" / "backtest" / "speed_breakdown.md"

@@ -2,7 +2,7 @@ import numpy as np
 import pytest
 from scipy.optimize import minimize
 
-from tapdual import (Quadrature, fixed_point_q, parisi_function, parisi_function_convex,
+from evaria import (Quadrature, fixed_point_q, parisi_function, parisi_function_convex,
                      sk_model, solve_dual, solve_primal)
 
 LOG2 = np.log(2.0)

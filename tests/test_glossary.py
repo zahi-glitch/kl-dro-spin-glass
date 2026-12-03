@@ -6,9 +6,9 @@ import pytest
 
 pytest.importorskip("matplotlib")
 
-from tapdual.app.glossary import ENTRIES, formula_png  # noqa: E402
+from evaria.app.glossary import ENTRIES, formula_png  # noqa: E402
 
-APP = Path(__file__).resolve().parents[1] / "src" / "tapdual" / "app"
+APP = Path(__file__).resolve().parents[1] / "src" / "evaria" / "app"
 
 
 @pytest.mark.parametrize("key", sorted(ENTRIES))
@@ -33,7 +33,7 @@ def test_demos_compute_the_identities():
     os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
     from PySide6.QtWidgets import QApplication
     _app = QApplication.instance() or QApplication([])  # keep a Qt application alive
-    from tapdual.app.demos import EnergyDemo, EntropyDemo
+    from evaria.app.demos import EnergyDemo, EntropyDemo
     d = EntropyDemo()
     d.set_weights([1, 1, 1, 0, 0, 0])                      # half the states
     assert d.v_ent.text() == f"{math.log(3):.3f}" and d.v_kl.text() == f"{math.log(2):.3f}"

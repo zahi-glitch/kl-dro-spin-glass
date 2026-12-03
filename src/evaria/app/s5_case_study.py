@@ -47,7 +47,7 @@ class CaseStudyPage(QWidget):
                               "(the first two years are only used for estimation)"],
             ["<b>Includes</b>", "the dot-com crash (2000–02) and the financial crisis (2007–09)"],
             ["<b>Source</b>", "the test data of PyPortfolioOpt, an open-source portfolio library (MIT licence); "
-                              "file src/tapdual/data/stock_prices.csv in this project"],
+                              "file src/evaria/data/stock_prices.csv in this project"],
             ["<b>Method</b>", "every month each strategy is re-estimated on the last two years of daily returns, "
                               "long-only, paying 0.1% on what it trades; settings fixed before looking at the "
                               f"results (γ = {res['gamma']}, ρ = {res['rho']} per day)"],

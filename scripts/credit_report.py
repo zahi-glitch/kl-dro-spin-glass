@@ -16,7 +16,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 
-from tapdual import credit as cr  # noqa: E402
+from evaria import credit as cr  # noqa: E402
 
 OUT = Path(__file__).resolve().parents[1] / "results" / "credit"
 ENGINE = "cpp" if cr.HAS_CPP else "numpy"
@@ -147,7 +147,7 @@ def main():
             timing[eng] = (a, b)
         res["timing"] = timing
         lines += ["## 4. C++ core against NumPy", "",
-                  f"Same model, same {p.size}-loan book (`src/tapdual/_credit.cpp` against the vectorised NumPy "
+                  f"Same model, same {p.size}-loan book (`src/evaria/_credit.cpp` against the vectorised NumPy "
                   "reference in `credit.py`):", "",
                   "| task | C++ | NumPy | speed-up |", "|---|---|---|---|",
                   f"| 200,000 plain scenarios | {timing['cpp'][0]:.2f} s | {timing['numpy'][0]:.2f} s | "

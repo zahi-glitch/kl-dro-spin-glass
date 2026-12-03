@@ -6,7 +6,7 @@ Four ways to forecast tomorrow's risk from the last 250 days:
   historical + robust   the worst case over a KL ball around them (model risk)
   filtered              the past losses rescaled by today's EWMA volatility (filtered historical simulation)
   filtered + robust     both
-Writes results/risk/{summary.md, results.json, crisis.png}.
+Writes results/risk/{summary.md, results.json, crisis.png, forecasts_*.csv.gz}.
 
     python scripts/risk_report.py          # about 2 minutes
 """
@@ -22,8 +22,8 @@ import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 
-from tapdual.backtest import DATA, FULL_HISTORY  # noqa: E402
-from tapdual.risk import (ALPHA_VAR, WINDOW, backtest_report, ewma_volatility, kupiec, rho_confidence,  # noqa: E402
+from evaria.backtest import DATA, FULL_HISTORY  # noqa: E402
+from evaria.risk import (ALPHA_VAR, WINDOW, backtest_report, ewma_volatility, kupiec, rho_confidence,  # noqa: E402
                           robust_var, rolling_risk)
 
 OUT = Path(__file__).resolve().parents[1] / "results" / "risk"
@@ -42,6 +42,9 @@ def main():
     frames = {"historical": rolling_risk(losses, WINDOW, rho),
               "filtered": rolling_risk(losses, WINDOW, rho, filtered=True)}
     reps = {k: backtest_report(f) for k, f in frames.items()}
+    OUT.mkdir(parents=True, exist_ok=True)
+    for k, f in frames.items():                    # daily forecasts, used by the web app
+        f.round(4).to_csv(OUT / f"forecasts_{k}.csv.gz")
     risk = frames["historical"]
     n = len(risk)
     y08 = risk.index.year == 2008

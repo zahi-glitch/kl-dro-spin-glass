@@ -6,7 +6,7 @@ import pytest
 
 pd = pytest.importorskip("pandas")
 
-from tapdual import analytics, live  # noqa: E402
+from evaria import analytics, live  # noqa: E402
 
 
 @pytest.fixture(scope="module")

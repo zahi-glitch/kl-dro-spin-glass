@@ -3,7 +3,7 @@ import pytest
 
 pytest.importorskip("pandas")
 
-from tapdual.backtest import (FULL_HISTORY, Strategy, backtest, load_prices, markowitz_objective,  # noqa: E402
+from evaria.backtest import (FULL_HISTORY, Strategy, backtest, load_prices, markowitz_objective,  # noqa: E402
                               robust_mean_objective, robust_mean_variance_objective, simple_returns_pct)
 
 

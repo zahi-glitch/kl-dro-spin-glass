@@ -1,0 +1,48 @@
+# Publish the EVaRia landing dashboard (site/index.html) to GitHub Pages.
+# Runs after every robot update (the robot's own pushes do not trigger workflows, hence workflow_run),
+# on pushes that change the results or the site builder, and by hand from the Actions tab.
+# One-time setup: Settings > Pages > Build and deployment > Source: "GitHub Actions".
+name: pages
+
+on:
+  workflow_run:
+    workflows: ["paper trading"]
+    types: [completed]
+  push:
+    branches: [main]
+    paths: ["results/**", "paper_trading/**", "assets/**", "scripts/build_site.py", ".github/workflows/pages.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pandas
+      - name: Build
+        env:
+          EVARIA_APP_URL: ${{ vars.EVARIA_APP_URL }}
+        run: python scripts/build_site.py
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v4

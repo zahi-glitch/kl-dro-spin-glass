@@ -1,4 +1,4 @@
-// C++ core of tapdual.credit: Monte Carlo of the Gaussian one-factor credit portfolio model.
+// C++ core of evaria.credit: Monte Carlo of the Gaussian one-factor credit portfolio model.
 //
 //   simulate_losses(t, a, c, n, seed)            plain Monte Carlo: n portfolio losses
 //   simulate_tilted(t, a, c, x, mu, n, seed)     importance sampling (Glasserman-Li): losses and
@@ -131,7 +131,7 @@ py::tuple simulate_tilted(const Array& t, const Array& a, const Array& c, double
 }
 
 PYBIND11_MODULE(_credit, m) {
-    m.doc() = "C++ Monte Carlo core of tapdual.credit (Gaussian one-factor credit portfolio model)";
+    m.doc() = "C++ Monte Carlo core of evaria.credit (Gaussian one-factor credit portfolio model)";
     m.def("simulate_losses", &simulate_losses, py::arg("t"), py::arg("a"), py::arg("c"), py::arg("n"),
           py::arg("seed") = 0, "Plain Monte Carlo: n portfolio losses.");
     m.def("simulate_tilted", &simulate_tilted, py::arg("t"), py::arg("a"), py::arg("c"), py::arg("x"),

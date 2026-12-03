@@ -4,8 +4,8 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from tapdual.dro import load_returns, worst_case_mean
-from tapdual.risk import (acerbi_szekely_z2, christoffersen, es, evar, kupiec, rho_confidence, robust_es,
+from evaria.dro import load_returns, worst_case_mean
+from evaria.risk import (acerbi_szekely_z2, christoffersen, es, evar, kupiec, rho_confidence, robust_es,
                           robust_var, rolling_risk, traffic_light, var, worst_case_probability)
 
 LOSSES = -load_returns()[-250:]

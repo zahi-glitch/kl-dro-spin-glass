@@ -27,7 +27,7 @@ the tail. Instead, simulate from a tilted model and reweight:
 Step 2 is Cramer's exponential change of measure from large deviations, the same Gibbs tilt as the KL worst
 case in dro.py: the tilted model is the closest one (in relative entropy) under which the loss x is typical.
 
-Engines: a C++ core (tapdual._credit, built with pybind11 when a compiler is available) and a NumPy reference
+Engines: a C++ core (evaria._credit, built with pybind11 when a compiler is available) and a NumPy reference
 implementation used as a fallback and to check it.
 """
 from __future__ import annotations

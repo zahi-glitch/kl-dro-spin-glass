@@ -1,6 +1,6 @@
 import numpy as np
 
-from tapdual.spinglass import PATTERNS, REM, SK, Hopfield, heat_bath
+from evaria.spinglass import PATTERNS, REM, SK, Hopfield, heat_bath
 
 
 def test_patterns_nearly_orthogonal():
@@ -39,7 +39,7 @@ def test_rem_freezing():
 
 
 def test_gibbs_variational_principle():
-    from tapdual.spinglass import boltzmann, log_Z, terms
+    from evaria.spinglass import boltzmann, log_Z, terms
     for beta in (0.3, 1.2, 2.5):
         best = terms(boltzmann(beta), beta)[2]
         assert abs(best - log_Z(beta)) < 1e-12
@@ -54,7 +54,7 @@ def test_rbm_marginal_is_hopfield():
 
     Many independent chains, so slow mixing between memory valleys does not bias the check."""
     from itertools import product
-    from tapdual.spinglass import RBM
+    from evaria.spinglass import RBM
     rng = np.random.default_rng(0)
     xi = rng.choice([-1.0, 1.0], (2, 6))
     rbm = RBM(xi, beta=1.5)
@@ -72,7 +72,7 @@ def test_rbm_marginal_is_hopfield():
 
 
 def test_rbm_recalls_memories():
-    from tapdual.spinglass import RBM
+    from evaria.spinglass import RBM
     rbm, rng = RBM(beta=3.0), np.random.default_rng(1)
     for mu in range(3):
         s = PATTERNS[mu].copy()
@@ -85,7 +85,7 @@ def test_rbm_recalls_memories():
 def test_curie_weiss_matches_exact_finite_N():
     """(1/N) log Z_N from the exact binomial sum approaches log 2 + sup phi."""
     from scipy.special import gammaln
-    from tapdual.spinglass import cw_free_energy
+    from evaria.spinglass import cw_free_energy
     N = 4000
     k = np.arange(N + 1)
     m = (2 * k - N) / N
@@ -96,14 +96,14 @@ def test_curie_weiss_matches_exact_finite_N():
 
 
 def test_curie_weiss_transition():
-    from tapdual.spinglass import cw_stationary
+    from evaria.spinglass import cw_stationary
     assert len(cw_stationary(0.8, 0.0)) == 1          # only m = 0
     roots = cw_stationary(1.5, 0.0)
     assert len(roots) == 3 and abs(roots[-1] - np.tanh(1.5 * roots[-1])) < 1e-12 and roots[-1] > 0.8
 
 
 def test_capacity_drop():
-    from tapdual.spinglass import recall_overlap
+    from evaria.spinglass import recall_overlap
     rng = np.random.default_rng(0)
     assert recall_overlap(400, 20, rng) > 0.95         # alpha = 0.05: recall
     assert recall_overlap(400, 120, rng) < 0.6         # alpha = 0.30: lost

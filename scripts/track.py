@@ -18,7 +18,7 @@ from __future__ import annotations
 import csv
 from datetime import date
 
-from tapdual import analytics, live
+from evaria import analytics, live
 
 VALUES = live.VIRTUAL.with_name("virtual_values.csv")
 REPORT = live.VIRTUAL.with_name("virtual_report.md")

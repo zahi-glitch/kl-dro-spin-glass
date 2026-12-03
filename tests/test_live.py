@@ -7,7 +7,7 @@ pd = pytest.importorskip("pandas")
 
 @pytest.fixture
 def prices_csv(tmp_path):
-    from tapdual.live import UNIVERSE
+    from evaria.live import UNIVERSE
     rng = np.random.default_rng(0)
     R = rng.standard_t(5, (700, len(UNIVERSE))) * 0.008 + 0.0002
     df = pd.DataFrame(100 * np.cumprod(1 + R, 0), index=pd.bdate_range("2023-01-02", periods=700), columns=list(UNIVERSE))
@@ -16,7 +16,7 @@ def prices_csv(tmp_path):
 
 
 def test_compute_and_log(prices_csv, tmp_path, monkeypatch):
-    from tapdual import live
+    from evaria import live
     monkeypatch.setattr(live, "LOG", tmp_path / "log.csv")
     today = live.compute(live.get_prices(list(live.UNIVERSE), prices_csv))
     for w in today.weights.values():
@@ -30,7 +30,7 @@ def test_compute_and_log(prices_csv, tmp_path, monkeypatch):
 
 
 def test_virtual_investment(prices_csv, tmp_path, monkeypatch):
-    from tapdual import live
+    from evaria import live
     monkeypatch.setattr(live, "VIRTUAL", tmp_path / "virtual.json")
     prices = live.get_prices(list(live.UNIVERSE), prices_csv)
     start = prices.index[-80].date()
@@ -51,7 +51,7 @@ def test_track_script(prices_csv, tmp_path, monkeypatch):
     """The automatic tracker starts the virtual investment, writes the report, and logs once per month."""
     import importlib.util
     from pathlib import Path
-    from tapdual import live
+    from evaria import live
     monkeypatch.setenv("TAPDUAL_PRICES_CSV", str(prices_csv))
     monkeypatch.setattr(live, "VIRTUAL", tmp_path / "virtual_portfolio.json")
     monkeypatch.setattr(live, "LOG", tmp_path / "log.csv")

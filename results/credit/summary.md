@@ -44,7 +44,7 @@ The tilt is Cramer's change of measure from large deviations: the model closest 
 
 ## 4. C++ core against NumPy
 
-Same model, same 500-loan book (`src/tapdual/_credit.cpp` against the vectorised NumPy reference in `credit.py`):
+Same model, same 500-loan book (`src/evaria/_credit.cpp` against the vectorised NumPy reference in `credit.py`):
 
 | task | C++ | NumPy | speed-up |
 |---|---|---|---|

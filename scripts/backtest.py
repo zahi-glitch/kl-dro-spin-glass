@@ -17,8 +17,8 @@ from pathlib import Path
 
 import numpy as np
 
-from tapdual.backtest import FULL_HISTORY, Strategy, backtest, load_prices, simple_returns_pct
-from tapdual.dro import worst_case_mean_variance
+from evaria.backtest import FULL_HISTORY, Strategy, backtest, load_prices, simple_returns_pct
+from evaria.dro import worst_case_mean_variance
 
 OUT = Path(__file__).resolve().parents[1] / "results" / "backtest"
 SPEED: dict = {}   # filled by speed_study, saved to results.json for the app
@@ -75,7 +75,7 @@ def speed_study(dates, R, reps=5, seed=0, rebalances=24) -> str:
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
-    from tapdual.backtest import ConicWorstCase
+    from evaria.backtest import ConicWorstCase
 
     rng = np.random.default_rng(seed)
     rows, ns, t_dual, t_conic, fails = [], (126, 252, 504, 1008, 2016, 4032), [], [], []

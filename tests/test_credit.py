@@ -4,7 +4,7 @@ import pytest
 from scipy import integrate
 from scipy.stats import binom, norm
 
-from tapdual import credit as cr
+from evaria import credit as cr
 
 M, PD, RHO = 200, 0.01, 0.2
 HOMOG = cr.homogeneous_portfolio(M, PD, RHO)
