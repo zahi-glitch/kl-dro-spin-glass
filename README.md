@@ -13,7 +13,8 @@ fast, and backtested on 28 years of US stocks. The exact formulas come from stat
 > - **What the backtest shows**: historical VaR 99% is exceeded 94 times where 69 were expected, 16 times in
 >   2008 alone; volatility filtering fixes the timing (4 in 2008), and the model-risk bound fixes the level.
 > - **Portfolios**: the same worst case gives a KL-robust portfolio: Sharpe ratio 1.00 vs 0.94–0.95 for
->   Markowitz and minimum variance over 26 years, computed 60–70× faster than with a generic conic solver.
+>   Markowitz and minimum variance over 26 years; with the exact dual, the robust backtest runs more than
+>   60× faster than with a generic conic solver ([benchmark](results/backtest/speed_breakdown.md)).
 > - **Live**: a daily risk monitor (VaR and ES for the next day, exceptions counted as they happen) and
 >   SQL analytics on the records of a virtual portfolio, updated every weekday by a GitHub Actions robot.
 > - **Try it**: [`notebooks/risk_quickstart.ipynb`](notebooks/risk_quickstart.ipynb), from returns to
@@ -85,11 +86,14 @@ Walk-forward backtest on daily prices of 10 US stocks (1990–2018, including th
 every month each strategy is re-estimated on the last two years, long-only, with 10 bps costs. Settings
 were fixed before looking at the results.
 
-**The Parisi-type dual makes the robust portfolio 60–70× faster to compute.** The same robust
-mean–variance backtest takes about 1 s with the dual and about 67 s with a generic conic solver
-(CVXPY + Clarabel), with the same portfolios (weights differ by at most 10⁻⁴). One worst case costs a few
-milliseconds whatever the window; the conic solver slows from 7 ms to 1.4 s as the window grows to 16
-years, and occasionally fails to converge.
+**The Parisi-type dual makes the robust portfolio more than 60× faster to compute.** On the last 24 monthly
+rebalances, the robust mean–variance backtest took 1.1 s with the dual and 69 s with a generic conic solver
+(CVXPY + Clarabel), with the same portfolios (weights differ by at most 2·10⁻⁴); repeated runs give 61–83×.
+One worst case costs 2–6 ms whatever the window, while the conic solver slows from 7 ms to 1.2 s as the
+window grows from six months to 16 years, and occasionally fails to converge (`results/backtest/summary.md`).
+The end-to-end gain is larger than the per-call gain on random 504-day windows (10×) for two measured reasons:
+on the backtest's own problems each conic solve took about 53× longer than the dual, and the optimiser needed
+1.65× more of them ([breakdown](results/backtest/speed_breakdown.md), `scripts/speed_breakdown.py`).
 
 ![speed](results/backtest/speed.png)
 
