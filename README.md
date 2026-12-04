@@ -5,8 +5,8 @@
   </picture>
 </p>
 
-<p align="center"><b>How bad can it get, and how sure are you?</b><br>
-Risk numbers with an honest margin for being wrong.</p>
+<p align="center">Tail-risk, credit-risk and portfolio models that quantify their own model risk,<br>
+with exact worst-case computations. Backtested on 1990–2018 data and monitored live.</p>
 
 <p align="center">
   <a href="https://zahi-glitch.github.io/kl-dro-spin-glass/">Dashboard</a> ·
@@ -15,44 +15,43 @@ Risk numbers with an honest margin for being wrong.</p>
   <a href="#market-risk-with-model-risk">Results</a>
 </p>
 
-Every risk number is estimated from the past, and the past is short: a year of data holds only two or three
-truly bad days. EVaRia asks a sharper question than "how bad was the worst 1% of days?": **among all the
-worlds the data cannot rule out, which one hurts most?** It answers with one idea from large-deviation theory,
-tilting the past towards its bad days as far as the evidence allows, and computes the answer exactly.
+## What it computes
 
-| if you… | EVaRia gives you |
+Risk estimates rest on short histories: a year of daily data holds only two or three observations beyond the
+1% tail. EVaRia measures how much that matters. Around the empirical distribution of losses it considers every
+distribution within a relative-entropy (KL) budget of the data, and reports the worst case, computed exactly
+through a convex duality. The worst distribution is always an exponential tilt of the data towards its
+losses.
+
+| use case | output |
 |---|---|
-| **set loss limits** (market risk) | tomorrow's value-at-risk and Expected Shortfall, plus a *model-risk margin*: how much higher they could be, given how little data there is |
-| **run a loan book** (credit risk) | the loss distribution, the Basel capital and what it misses, and the odds of a once-in-10,000-years loss, about 2,400× more efficiently than plain simulation |
-| **build a portfolio** | one dial for how much to trust past returns, from "chase the averages" (Markowitz) to "ignore them" (minimum variance) |
-| **need proof it works** | 28 years of backtests with the tests regulators use, and a robot that runs it on a virtual $10,000 every trading day |
+| market risk | next-day VaR and Expected Shortfall (historical and volatility-filtered), EVaR, and model-risk bounds: the worst VaR and ES within the KL budget |
+| credit risk | loss distribution of a loan book in the one-factor (Vasicek) model, Basel IRB capital and the concentration it misses, extreme-tail probabilities by importance sampling |
+| portfolio construction | long-only portfolios that minimise a worst-case risk, with the budget as a single parameter between Markowitz and minimum variance |
+| monitoring | daily forecasts for a live virtual portfolio, stored with the realised losses, and SQL analytics on the records |
 
-**Why trust it?**
-- **No peeking at the future:** every forecast is made only with data available on that day.
-- **Honest results:** the weak points are reported too; for example, the robust portfolio beats simpler ones
-  only modestly.
-- **Checked:** 89 automated tests, with the key formulas compared against exact answers.
+*The name* comes from **EVaR**, the entropic value-at-risk: the worst average loss within a relative-entropy
+budget of the data.
 
-*The name:* **EVaR**, the entropic value-at-risk, is the worst average loss within a relative-entropy budget of
-the data; the same exponential tilt runs through everything here.
+## Validation
 
-> **For risk practitioners**
->
-> - **Market risk**: daily VaR and Expected Shortfall (historical and volatility-filtered), EVaR, and
->   **model-risk versions**, the worst VaR / ES within a KL ball of the data: how wrong the estimate could be
->   given a one-year window. Exact, not simulated. Backtested over 1991–2018 with Kupiec, Christoffersen, the
->   Basel traffic light and Acerbi–Székely: historical VaR 99% is exceeded 94 times where 69 were expected,
->   16 times in 2008 alone; volatility filtering fixes the timing, the model-risk bound fixes the level.
-> - **Credit risk**: the Gaussian one-factor (Vasicek) model behind Basel IRB, checked against the IRB
->   formula; VaR / ES of a 500-loan book with its concentration add-on; rare losses by importance sampling
->   (exponential tilting), about 2,400× less variance than plain Monte Carlo at the 99.99% level; C++ core.
-> - **Portfolios**: a KL-robust portfolio with Sharpe ratio 1.00 vs 0.94–0.95 for Markowitz and minimum
->   variance over 26 years; with the exact dual, more than 60× faster than a generic conic solver
->   ([benchmark](results/backtest/speed_breakdown.md)).
-> - **Live**: a virtual $10,000 tracked by a GitHub Actions robot, with a daily risk monitor (next-day VaR
->   and ES, exceptions counted as they happen) and SQL analytics on its records.
+- **Conceptual soundness.** The worst cases are computed exactly through a convex duality (a Parisi-type formula
+  for the non-linear mean–variance risk); in the tests, primal and dual agree to within 10⁻⁸.
+- **Outcomes analysis.** Every forecast uses only data available at the time. Daily VaR and ES forecasts are
+  backtested on 1991–2018 with the Kupiec, Christoffersen, Basel traffic-light and Acerbi–Székely tests:
+  historical VaR 99% is exceeded 94 times against 69 expected, 16 of them in 2008; volatility filtering
+  corrects the clustering, and the model-risk bound corrects the level. Credit simulations are checked against the IRB
+  formula and against exact tail probabilities; portfolios are compared in a 26-year walk-forward backtest with
+  transaction costs.
+- **Ongoing monitoring.** Every weekday a scheduled job forecasts next-day risk for a virtual $10,000 portfolio
+  and records the outcome, so the backtest extends with each trading day.
+- **Limitations.** One dataset of ten stocks with survivorship bias. No distribution in the KL ball puts
+  weight beyond the largest observed loss. The robust portfolio's advantage over minimum variance is small
+  (Sharpe ratio 1.00 against 0.94). What the exact dual adds is speed: the same portfolios more than 60× faster
+  than with a generic conic solver ([benchmark](results/backtest/speed_breakdown.md)).
+- **Tests.** 89 automated tests, including the formulas against exact answers and every page of the web app.
 
-## The product
+## Tools
 
 - **Dashboard** (GitHub Pages, refreshed by the robot after every trading day): the headline results, the
   live virtual portfolio and the risk monitor on one fast page. Built by `scripts/build_site.py`.
@@ -75,9 +74,6 @@ the data; the same exponential tilt runs through everything here.
 | Robust portfolio | KL-robust portfolios, walk-forward backtest, speed against a conic solver | [`results/backtest/`](results/backtest/summary.md) | `dro.py`, `backtest.py` |
 | Live and SQL | virtual portfolio, daily risk monitor, SQL analytics on the records | [`paper_trading/`](paper_trading/analytics.md) | `live.py`, `analytics.py`, `sql/` |
 | Theory | the sup–inf duality behind the exact worst cases | tests | `model.py`, `gibbs.py`, `dual.py`, `primal.py` |
-
-89 automated tests check the duality, the risk and credit models against exact results, the SQL against
-pandas, and that every page of the web app renders.
 
 ## Quick start
 
