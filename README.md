@@ -27,9 +27,11 @@ tilting the past towards its bad days as far as the evidence allows, and compute
 | **build a portfolio** | one dial for how much to trust past returns, from "chase the averages" (Markowitz) to "ignore them" (minimum variance) |
 | **need proof it works** | 28 years of backtests with the tests regulators use, and a robot that runs it on a virtual $10,000 every trading day |
 
-**Why trust it.** Every forecast uses only the data available at the time. The results show the failures too:
-standard VaR was exceeded 94 times where 69 were promised, and the robust portfolio is only modestly better than
-simpler ones. 89 automated tests check the code, the key formulas against exact answers.
+**Why trust it?**
+- **No peeking at the future:** every forecast is made only with data available on that day.
+- **Honest results:** the weak points are reported too; for example, the robust portfolio beats simpler ones
+  only modestly.
+- **Checked:** 89 automated tests, with the key formulas compared against exact answers.
 
 *The name:* **EVaR**, the entropic value-at-risk, is the worst average loss within a relative-entropy budget of
 the data; the same exponential tilt runs through everything here.
