@@ -10,7 +10,7 @@ Risk numbers with an honest margin for being wrong.</p>
 
 <p align="center">
   <a href="https://zahi-glitch.github.io/kl-dro-spin-glass/">Dashboard</a> ·
-  <a href="#the-product">Interactive app</a> ·
+  <a href="https://kl-dro-spin-glass-cnf69lfxrvsd4wqpvzymvm.streamlit.app">Interactive app</a> ·
   <a href="notebooks/risk_quickstart.ipynb">Quickstart notebook</a> ·
   <a href="#market-risk-with-model-risk">Results</a>
 </p>
@@ -54,7 +54,8 @@ the data; the same exponential tilt runs through everything here.
 
 - **Dashboard** (GitHub Pages, refreshed by the robot after every trading day): the headline results, the
   live virtual portfolio and the risk monitor on one fast page. Built by `scripts/build_site.py`.
-- **Interactive app** (Streamlit, `streamlit_app.py`): five pages to explore the models yourself.
+- **[Interactive app](https://kl-dro-spin-glass-cnf69lfxrvsd4wqpvzymvm.streamlit.app)** (Streamlit, `streamlit_app.py`): five pages to explore the models yourself.
+  It sleeps after a few days without visitors; waking it takes about 30 seconds.
   - *Market risk*: pick a portfolio and years, set how much to distrust the data, see next-day risk, daily
     forecasts and the backtests.
   - *Credit risk*: build a loan book, see its loss distribution against the IRB formula, and estimate a

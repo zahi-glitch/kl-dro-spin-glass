@@ -19,7 +19,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 RESULTS, RECORDS, OUT = ROOT / "results", ROOT / "paper_trading", ROOT / "site"
 REPO = "https://github.com/zahi-glitch/kl-dro-spin-glass"
-APP_URL = os.environ.get("EVARIA_APP_URL", "")
+APP_URL = os.environ.get("EVARIA_APP_URL") or "https://kl-dro-spin-glass-cnf69lfxrvsd4wqpvzymvm.streamlit.app"   # the Streamlit app
 INK, GARNET, MIST, SLATE, TEAL, GOLD = "#1d2a44", "#c0395a", "#9aa4b1", "#5b6b85", "#2f7f86", "#c4932f"
 COLORS = {"Equal weight": MIST, "Markowitz": GOLD, "Minimum variance": TEAL, "Robust mean-variance": GARNET,
           "Benchmark: US stocks (SPY)": INK, "Benchmark: 60/40 stocks/bonds": SLATE}
