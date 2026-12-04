@@ -11,7 +11,7 @@ import streamlit as st
 from evaria.backtest import DATA, FULL_HISTORY
 
 ROOT = Path(__file__).resolve().parents[1]
-ASSETS, RESULTS, RECORDS, SQL = ROOT / "assets", ROOT / "results", ROOT / "paper_trading", ROOT / "sql"
+RESULTS, RECORDS, SQL = ROOT / "results", ROOT / "paper_trading", ROOT / "sql"
 REPO = "https://github.com/zahi-glitch/kl-dro-spin-glass"
 
 INK, GARNET, MIST, SLATE, TEAL, GOLD = "#1d2a44", "#c0395a", "#9aa4b1", "#5b6b85", "#2f7f86", "#c4932f"

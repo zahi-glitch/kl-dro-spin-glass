@@ -105,18 +105,16 @@ def build() -> str:
     values = pd.read_csv(RECORDS / "virtual_values.csv")
     last = values.iloc[-1]
     names = list(values.columns[1:])
-    logo = (ROOT / "assets" / "evaria-logo.svg").read_text()
-    logo_dark = (ROOT / "assets" / "evaria-logo-dark.svg").read_text()
     hist = risk["report"]["historical"]["VaR 99%"]
     robm = bt["metrics"]["Robust mean-variance (KSS23 dual)"]
     sp = bt["speed"]
 
     cards = [
-        ("Market risk", f"{int(hist['exceptions'])}×", f"historical VaR 99% exceeded, {hist['expected']:.0f} promised (1991–2018)"),
+        ("Market risk", f"{int(hist['exceptions'])}×", f"times standard VaR 99% was exceeded, against {hist['expected']:.0f} expected (1991–2018)"),
         ("Credit risk", f"{credit['rare']['variance_reduction']:,.0f}×",
-         "variance reduction for a 1-in-10,000 loss, by exponential tilting"),
+         "variance reduction for losses seen once in 10,000 years, against plain simulation"),
         ("Robust portfolio", f"{robm['Sharpe (rf = 0)']:.2f}",
-         f"Sharpe ratio over 26 years; exact dual {sp['backtest_conic_s'] / sp['backtest_dual_s']:.0f}× faster"),
+         f"Sharpe ratio over 26 years (0.94 for minimum variance); {sp['backtest_conic_s'] / sp['backtest_dual_s']:.0f}× faster than a generic solver"),
         ("Live", f"${last['Robust mean-variance']:,.0f}",
          f"robust portfolio from a virtual $10,000, {last['Robust mean-variance'] / 1e4 - 1:+.2%} since 14 Oct 2026"),
     ]
@@ -157,9 +155,8 @@ def build() -> str:
 
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>EVaRia: risk under the worst plausible tilt</title>
-<meta name="description" content="Tail-risk, credit-risk and robust-portfolio models with exact large-deviation methods, backtested and tracked live.">
-<link rel="icon" href="evaria-mark.svg">
+<title>EVaRia: risk estimates with a margin for model error</title>
+<meta name="description" content="Market risk, credit risk and portfolio models that measure their own model risk, with exact worst-case computations, backtested and monitored live.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 {scripts}
@@ -168,9 +165,8 @@ def build() -> str:
 @media (prefers-color-scheme: dark){{:root:not([data-theme="light"]){{--ink:#e9edf5;--accent:#ef6f8c;--muted:#a7b1c2;--bg:#0f1626;--panel:#172036;--line:#26314a}}}}
 *{{box-sizing:border-box}} body{{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif}}
 .wrap{{max-width:1080px;margin:0 auto;padding:0 16px}}
-header{{padding:48px 0 24px}} .logo svg{{height:84px;width:auto}} .logo .dark{{display:none}}
-@media (prefers-color-scheme: dark){{.logo .light{{display:none}} .logo .dark{{display:inline}}}}
-h1{{font:600 1.9rem/1.25 Lora,serif;margin:18px 0 6px}} h2{{font:600 1.45rem/1.3 Lora,serif;margin:44px 0 8px}}
+header{{padding:48px 0 24px}}
+h1{{font:600 2.3rem/1.2 Lora,serif;margin:0 0 4px}} .sub{{font-size:1.2rem;margin:0 0 14px}} h2{{font:600 1.45rem/1.3 Lora,serif;margin:44px 0 8px}}
 h3{{font-size:1.02rem;margin:24px 0 8px}} .lead{{color:var(--muted);font-size:1.08rem;max-width:760px}}
 .btns{{margin:20px 0 4px;display:flex;gap:10px;flex-wrap:wrap}}
 .btn{{display:inline-block;padding:9px 16px;border-radius:8px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:500}}
@@ -188,21 +184,20 @@ footer{{margin:56px 0 36px;color:var(--muted);font-size:.86rem;border-top:1px so
 a{{color:var(--accent)}}
 </style></head><body><div class="wrap">
 <header>
-  <div class="logo"><span class="light">{logo}</span><span class="dark">{logo_dark}</span></div>
-  <h1>Risk under the worst plausible tilt.</h1>
-  <p class="lead">Tail-risk measures that know how much to distrust their own data, credit losses seen once in ten
-  thousand years, and portfolios built for the bad days: computed exactly with large-deviation methods, backtested,
-  and tracked live by a robot every trading day.</p>
+  <h1>EVaRia</h1>
+  <p class="sub">Risk estimates with a measured margin for model error.</p>
+  <p class="lead">A value-at-risk estimated from one year of data rests on two or three bad days. EVaRia asks how
+  much the estimate could be wrong for that reason: it considers every reweighting of the past that the data cannot
+  rule out, within one budget, and reports the worst case, computed exactly. The same idea covers market risk,
+  credit risk and portfolio construction, backtested on 1990–2018 data and monitored live every trading day.</p>
   <div class="btns">{app_button}<a class="btn" href="{REPO}">Code on GitHub</a>
   <a class="btn" href="{REPO}/blob/main/notebooks/risk_quickstart.ipynb">Risk quickstart notebook</a></div>
   <div class="cards">{card_html}</div>
 </header>
 
-<div class="idea"><b>One idea behind everything.</b> If the data is not quite right, which nearby world hurts most?
-"Nearby" is measured by relative entropy (KL divergence), and the answer is always an <i>exponential tilt</i>: weight each
-scenario by e<sup>loss/λ</sup>. That one tilt gives the entropic value-at-risk (EVaR), the model risk of a short
-data window, rare-event simulation for credit portfolios, and robust portfolios, the last computed exactly by a
-Parisi-type dual from spin-glass theory.</div>
+<div class="idea"><b>Example.</b> At the end of 2007, the three worst days of the year for an equal-weight portfolio
+of ten US stocks lost 3.60%, 3.37% and 3.15%. Historical VaR 99% is the third: 3.15%. Allowing for how little data
+supports it, at a 95% confidence level, the worst case is 3.60%: a model-risk margin of 0.45 percentage points.</div>
 
 <h2>Live: a virtual $10,000</h2>
 <p class="note">Invested at the close of 14 October 2026 in each strategy and two benchmarks, on nine ETFs; monthly
@@ -256,7 +251,6 @@ for (const [id, spec] of Object.entries(specs)) {{ spec.config = cfg; vegaEmbed(
 def main():
     OUT.mkdir(exist_ok=True)
     (OUT / "index.html").write_text(build())
-    (OUT / "evaria-mark.svg").write_text((ROOT / "assets" / "evaria-mark.svg").read_text())
     print(f"written {OUT / 'index.html'}")
 
 
