@@ -1,15 +1,15 @@
 # Virtual $10,000
 
-Invested at the close of 2026-10-14; latest prices 2026-12-03 (35 trading days, 2 monthly rebalances). Educational, no real money.
+Invested at the close of 2026-10-14; latest prices 2026-12-04 (36 trading days, 2 monthly rebalances). Educational, no real money.
 
 | strategy | worth now | gain ($) | gain (%) |
 |---|---|---|---|
-| Equal weight | $9,764.09 | -235.91 | -2.36% |
-| Markowitz | $9,177.20 | -822.80 | -8.23% |
-| Minimum variance | $9,925.77 | -74.23 | -0.74% |
-| Robust mean-variance | $9,866.53 | -133.47 | -1.33% |
-| Benchmark: US stocks (SPY) | $9,595.13 | -404.87 | -4.05% |
-| Benchmark: 60/40 stocks/bonds | $9,796.27 | -203.73 | -2.04% |
+| Equal weight | $9,751.64 | -248.36 | -2.48% |
+| Markowitz | $9,111.31 | -888.69 | -8.89% |
+| Minimum variance | $9,952.61 | -47.39 | -0.47% |
+| Robust mean-variance | $9,887.14 | -112.86 | -1.13% |
+| Benchmark: US stocks (SPY) | $9,451.04 | -548.96 | -5.49% |
+| Benchmark: 60/40 stocks/bonds | $9,729.18 | -270.82 | -2.71% |
 
 Day-by-day values: `virtual_values.csv`. Updated automatically on weekdays.
 
@@ -19,11 +19,11 @@ From each portfolio's current holdings and the last 250 days, rescaled by today'
 
 | strategy | VaR 99% | ES 97.5% | robust ES 97.5% | VaR exceeded so far |
 |---|---|---|---|---|
-| Equal weight | 2.36% | 2.44% | 3.02% | 0 of 35 days (expected 0.4) |
-| Markowitz | 2.81% | 2.82% | 3.58% | 1 of 35 days (expected 0.4) |
-| Minimum variance | 1.04% | 1.00% | 1.19% | 0 of 35 days (expected 0.4) |
-| Robust mean-variance | 0.88% | 0.92% | 1.13% | 0 of 35 days (expected 0.4) |
-| Benchmark: US stocks (SPY) | 6.00% | 5.45% | 7.52% | 2 of 35 days (expected 0.4) |
-| Benchmark: 60/40 stocks/bonds | 3.23% | 2.94% | 4.08% | 1 of 35 days (expected 0.4) |
+| Equal weight | 2.28% | 2.34% | 2.92% | 0 of 36 days (expected 0.4) |
+| Markowitz | 2.77% | 2.79% | 3.53% | 1 of 36 days (expected 0.4) |
+| Minimum variance | 1.04% | 1.00% | 1.19% | 0 of 36 days (expected 0.4) |
+| Robust mean-variance | 0.87% | 0.91% | 1.12% | 0 of 36 days (expected 0.4) |
+| Benchmark: US stocks (SPY) | 5.98% | 5.43% | 7.50% | 2 of 36 days (expected 0.4) |
+| Benchmark: 60/40 stocks/bonds | 3.15% | 2.87% | 3.98% | 1 of 36 days (expected 0.4) |
 
 All history: `risk_forecasts.csv`. More questions answered in SQL: `analytics.md`.
