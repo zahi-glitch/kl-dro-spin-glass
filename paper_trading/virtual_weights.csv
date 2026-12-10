@@ -350,6 +350,15 @@ date,strategy,ticker,weight
 2026-12-08,Equal weight,LQD,0.111449
 2026-12-08,Equal weight,GLD,0.115737
 2026-12-08,Equal weight,DBC,0.109628
+2026-12-09,Equal weight,SPY,0.108118
+2026-12-09,Equal weight,EFA,0.111125
+2026-12-09,Equal weight,EEM,0.107660
+2026-12-09,Equal weight,VNQ,0.111761
+2026-12-09,Equal weight,TLT,0.111894
+2026-12-09,Equal weight,IEF,0.111153
+2026-12-09,Equal weight,LQD,0.111120
+2026-12-09,Equal weight,GLD,0.117618
+2026-12-09,Equal weight,DBC,0.109551
 2026-10-14,Markowitz,SPY,0.189643
 2026-10-14,Markowitz,EFA,0.000000
 2026-10-14,Markowitz,EEM,0.163311
@@ -358,7 +367,7 @@ date,strategy,ticker,weight
 2026-10-14,Markowitz,IEF,0.000000
 2026-10-14,Markowitz,LQD,0.000000
 2026-10-14,Markowitz,GLD,0.146511
-2026-10-14,Markowitz,DBC,0.500535
+2026-10-14,Markowitz,DBC,0.500534
 2026-10-15,Markowitz,SPY,0.189819
 2026-10-15,Markowitz,EFA,0.000000
 2026-10-15,Markowitz,EEM,0.161910
@@ -393,7 +402,7 @@ date,strategy,ticker,weight
 2026-10-20,Markowitz,TLT,0.000000
 2026-10-20,Markowitz,IEF,0.000000
 2026-10-20,Markowitz,LQD,0.000000
-2026-10-20,Markowitz,GLD,0.146907
+2026-10-20,Markowitz,GLD,0.146908
 2026-10-20,Markowitz,DBC,0.503583
 2026-10-21,Markowitz,SPY,0.189974
 2026-10-21,Markowitz,EFA,0.000000
@@ -420,7 +429,7 @@ date,strategy,ticker,weight
 2026-10-23,Markowitz,TLT,0.000000
 2026-10-23,Markowitz,IEF,0.000000
 2026-10-23,Markowitz,LQD,0.000000
-2026-10-23,Markowitz,GLD,0.142883
+2026-10-23,Markowitz,GLD,0.142884
 2026-10-23,Markowitz,DBC,0.512505
 2026-10-26,Markowitz,SPY,0.189298
 2026-10-26,Markowitz,EFA,0.000000
@@ -440,7 +449,7 @@ date,strategy,ticker,weight
 2026-10-27,Markowitz,LQD,0.000000
 2026-10-27,Markowitz,GLD,0.145329
 2026-10-27,Markowitz,DBC,0.505811
-2026-10-28,Markowitz,SPY,0.189419
+2026-10-28,Markowitz,SPY,0.189420
 2026-10-28,Markowitz,EFA,0.000000
 2026-10-28,Markowitz,EEM,0.160350
 2026-10-28,Markowitz,VNQ,0.000000
@@ -458,27 +467,27 @@ date,strategy,ticker,weight
 2026-10-29,Markowitz,LQD,0.000000
 2026-10-29,Markowitz,GLD,0.143767
 2026-10-29,Markowitz,DBC,0.507215
-2026-10-30,Markowitz,SPY,0.189113
+2026-10-30,Markowitz,SPY,0.189114
 2026-10-30,Markowitz,EFA,0.000000
-2026-10-30,Markowitz,EEM,0.157218
+2026-10-30,Markowitz,EEM,0.157217
 2026-10-30,Markowitz,VNQ,0.000000
 2026-10-30,Markowitz,TLT,0.000000
 2026-10-30,Markowitz,IEF,0.000000
 2026-10-30,Markowitz,LQD,0.000000
-2026-10-30,Markowitz,GLD,0.140787
+2026-10-30,Markowitz,GLD,0.140788
 2026-10-30,Markowitz,DBC,0.512881
 2026-11-02,Markowitz,SPY,0.000000
-2026-11-02,Markowitz,EFA,0.382011
-2026-11-02,Markowitz,EEM,0.040712
+2026-11-02,Markowitz,EFA,0.382012
+2026-11-02,Markowitz,EEM,0.040711
 2026-11-02,Markowitz,VNQ,0.000000
 2026-11-02,Markowitz,TLT,0.000000
 2026-11-02,Markowitz,IEF,0.000000
 2026-11-02,Markowitz,LQD,0.000000
-2026-11-02,Markowitz,GLD,0.018858
+2026-11-02,Markowitz,GLD,0.018859
 2026-11-02,Markowitz,DBC,0.558419
 2026-11-03,Markowitz,SPY,0.000000
-2026-11-03,Markowitz,EFA,0.380778
-2026-11-03,Markowitz,EEM,0.040818
+2026-11-03,Markowitz,EFA,0.380779
+2026-11-03,Markowitz,EEM,0.040817
 2026-11-03,Markowitz,VNQ,0.000000
 2026-11-03,Markowitz,TLT,0.000000
 2026-11-03,Markowitz,IEF,0.000000
@@ -487,7 +496,7 @@ date,strategy,ticker,weight
 2026-11-03,Markowitz,DBC,0.559619
 2026-11-04,Markowitz,SPY,0.000000
 2026-11-04,Markowitz,EFA,0.394096
-2026-11-04,Markowitz,EEM,0.041541
+2026-11-04,Markowitz,EEM,0.041540
 2026-11-04,Markowitz,VNQ,0.000000
 2026-11-04,Markowitz,TLT,0.000000
 2026-11-04,Markowitz,IEF,0.000000
@@ -496,7 +505,7 @@ date,strategy,ticker,weight
 2026-11-04,Markowitz,DBC,0.544708
 2026-11-05,Markowitz,SPY,0.000000
 2026-11-05,Markowitz,EFA,0.386851
-2026-11-05,Markowitz,EEM,0.039544
+2026-11-05,Markowitz,EEM,0.039543
 2026-11-05,Markowitz,VNQ,0.000000
 2026-11-05,Markowitz,TLT,0.000000
 2026-11-05,Markowitz,IEF,0.000000
@@ -504,8 +513,8 @@ date,strategy,ticker,weight
 2026-11-05,Markowitz,GLD,0.020021
 2026-11-05,Markowitz,DBC,0.553584
 2026-11-06,Markowitz,SPY,0.000000
-2026-11-06,Markowitz,EFA,0.384224
-2026-11-06,Markowitz,EEM,0.040461
+2026-11-06,Markowitz,EFA,0.384225
+2026-11-06,Markowitz,EEM,0.040460
 2026-11-06,Markowitz,VNQ,0.000000
 2026-11-06,Markowitz,TLT,0.000000
 2026-11-06,Markowitz,IEF,0.000000
@@ -513,17 +522,17 @@ date,strategy,ticker,weight
 2026-11-06,Markowitz,GLD,0.019885
 2026-11-06,Markowitz,DBC,0.555430
 2026-11-09,Markowitz,SPY,0.000000
-2026-11-09,Markowitz,EFA,0.394520
+2026-11-09,Markowitz,EFA,0.394521
 2026-11-09,Markowitz,EEM,0.041485
 2026-11-09,Markowitz,VNQ,0.000000
 2026-11-09,Markowitz,TLT,0.000000
 2026-11-09,Markowitz,IEF,0.000000
 2026-11-09,Markowitz,LQD,0.000000
-2026-11-09,Markowitz,GLD,0.020193
+2026-11-09,Markowitz,GLD,0.020194
 2026-11-09,Markowitz,DBC,0.543801
 2026-11-10,Markowitz,SPY,0.000000
-2026-11-10,Markowitz,EFA,0.395018
-2026-11-10,Markowitz,EEM,0.041462
+2026-11-10,Markowitz,EFA,0.395019
+2026-11-10,Markowitz,EEM,0.041461
 2026-11-10,Markowitz,VNQ,0.000000
 2026-11-10,Markowitz,TLT,0.000000
 2026-11-10,Markowitz,IEF,0.000000
@@ -531,8 +540,8 @@ date,strategy,ticker,weight
 2026-11-10,Markowitz,GLD,0.019790
 2026-11-10,Markowitz,DBC,0.543730
 2026-11-11,Markowitz,SPY,0.000000
-2026-11-11,Markowitz,EFA,0.394838
-2026-11-11,Markowitz,EEM,0.042327
+2026-11-11,Markowitz,EFA,0.394839
+2026-11-11,Markowitz,EEM,0.042326
 2026-11-11,Markowitz,VNQ,0.000000
 2026-11-11,Markowitz,TLT,0.000000
 2026-11-11,Markowitz,IEF,0.000000
@@ -540,8 +549,8 @@ date,strategy,ticker,weight
 2026-11-11,Markowitz,GLD,0.019501
 2026-11-11,Markowitz,DBC,0.543334
 2026-11-12,Markowitz,SPY,0.000000
-2026-11-12,Markowitz,EFA,0.393323
-2026-11-12,Markowitz,EEM,0.041813
+2026-11-12,Markowitz,EFA,0.393324
+2026-11-12,Markowitz,EEM,0.041812
 2026-11-12,Markowitz,VNQ,0.000000
 2026-11-12,Markowitz,TLT,0.000000
 2026-11-12,Markowitz,IEF,0.000000
@@ -549,7 +558,7 @@ date,strategy,ticker,weight
 2026-11-12,Markowitz,GLD,0.018997
 2026-11-12,Markowitz,DBC,0.545867
 2026-11-13,Markowitz,SPY,0.000000
-2026-11-13,Markowitz,EFA,0.394573
+2026-11-13,Markowitz,EFA,0.394574
 2026-11-13,Markowitz,EEM,0.041730
 2026-11-13,Markowitz,VNQ,0.000000
 2026-11-13,Markowitz,TLT,0.000000
@@ -558,8 +567,8 @@ date,strategy,ticker,weight
 2026-11-13,Markowitz,GLD,0.019058
 2026-11-13,Markowitz,DBC,0.544638
 2026-11-16,Markowitz,SPY,0.000000
-2026-11-16,Markowitz,EFA,0.395450
-2026-11-16,Markowitz,EEM,0.041032
+2026-11-16,Markowitz,EFA,0.395451
+2026-11-16,Markowitz,EEM,0.041031
 2026-11-16,Markowitz,VNQ,0.000000
 2026-11-16,Markowitz,TLT,0.000000
 2026-11-16,Markowitz,IEF,0.000000
@@ -567,17 +576,17 @@ date,strategy,ticker,weight
 2026-11-16,Markowitz,GLD,0.019248
 2026-11-16,Markowitz,DBC,0.544270
 2026-11-17,Markowitz,SPY,0.000000
-2026-11-17,Markowitz,EFA,0.393037
-2026-11-17,Markowitz,EEM,0.040866
+2026-11-17,Markowitz,EFA,0.393038
+2026-11-17,Markowitz,EEM,0.040865
 2026-11-17,Markowitz,VNQ,0.000000
 2026-11-17,Markowitz,TLT,0.000000
 2026-11-17,Markowitz,IEF,0.000000
 2026-11-17,Markowitz,LQD,0.000000
 2026-11-17,Markowitz,GLD,0.019349
-2026-11-17,Markowitz,DBC,0.546748
+2026-11-17,Markowitz,DBC,0.546747
 2026-11-18,Markowitz,SPY,0.000000
-2026-11-18,Markowitz,EFA,0.395709
-2026-11-18,Markowitz,EEM,0.041313
+2026-11-18,Markowitz,EFA,0.395710
+2026-11-18,Markowitz,EEM,0.041312
 2026-11-18,Markowitz,VNQ,0.000000
 2026-11-18,Markowitz,TLT,0.000000
 2026-11-18,Markowitz,IEF,0.000000
@@ -585,8 +594,8 @@ date,strategy,ticker,weight
 2026-11-18,Markowitz,GLD,0.019062
 2026-11-18,Markowitz,DBC,0.543916
 2026-11-19,Markowitz,SPY,0.000000
-2026-11-19,Markowitz,EFA,0.391810
-2026-11-19,Markowitz,EEM,0.040708
+2026-11-19,Markowitz,EFA,0.391811
+2026-11-19,Markowitz,EEM,0.040707
 2026-11-19,Markowitz,VNQ,0.000000
 2026-11-19,Markowitz,TLT,0.000000
 2026-11-19,Markowitz,IEF,0.000000
@@ -594,8 +603,8 @@ date,strategy,ticker,weight
 2026-11-19,Markowitz,GLD,0.018819
 2026-11-19,Markowitz,DBC,0.548663
 2026-11-20,Markowitz,SPY,0.000000
-2026-11-20,Markowitz,EFA,0.388648
-2026-11-20,Markowitz,EEM,0.039361
+2026-11-20,Markowitz,EFA,0.388649
+2026-11-20,Markowitz,EEM,0.039360
 2026-11-20,Markowitz,VNQ,0.000000
 2026-11-20,Markowitz,TLT,0.000000
 2026-11-20,Markowitz,IEF,0.000000
@@ -603,13 +612,13 @@ date,strategy,ticker,weight
 2026-11-20,Markowitz,GLD,0.018476
 2026-11-20,Markowitz,DBC,0.553516
 2026-11-23,Markowitz,SPY,0.000000
-2026-11-23,Markowitz,EFA,0.395237
-2026-11-23,Markowitz,EEM,0.041854
+2026-11-23,Markowitz,EFA,0.395238
+2026-11-23,Markowitz,EEM,0.041853
 2026-11-23,Markowitz,VNQ,0.000000
 2026-11-23,Markowitz,TLT,0.000000
 2026-11-23,Markowitz,IEF,0.000000
 2026-11-23,Markowitz,LQD,0.000000
-2026-11-23,Markowitz,GLD,0.018865
+2026-11-23,Markowitz,GLD,0.018866
 2026-11-23,Markowitz,DBC,0.544043
 2026-11-24,Markowitz,SPY,0.000000
 2026-11-24,Markowitz,EFA,0.396618
@@ -619,10 +628,10 @@ date,strategy,ticker,weight
 2026-11-24,Markowitz,IEF,0.000000
 2026-11-24,Markowitz,LQD,0.000000
 2026-11-24,Markowitz,GLD,0.018479
-2026-11-24,Markowitz,DBC,0.543782
+2026-11-24,Markowitz,DBC,0.543781
 2026-11-25,Markowitz,SPY,0.000000
 2026-11-25,Markowitz,EFA,0.395605
-2026-11-25,Markowitz,EEM,0.040684
+2026-11-25,Markowitz,EEM,0.040683
 2026-11-25,Markowitz,VNQ,0.000000
 2026-11-25,Markowitz,TLT,0.000000
 2026-11-25,Markowitz,IEF,0.000000
@@ -630,8 +639,8 @@ date,strategy,ticker,weight
 2026-11-25,Markowitz,GLD,0.018489
 2026-11-25,Markowitz,DBC,0.545223
 2026-11-27,Markowitz,SPY,0.000000
-2026-11-27,Markowitz,EFA,0.396125
-2026-11-27,Markowitz,EEM,0.041406
+2026-11-27,Markowitz,EFA,0.396126
+2026-11-27,Markowitz,EEM,0.041405
 2026-11-27,Markowitz,VNQ,0.000000
 2026-11-27,Markowitz,TLT,0.000000
 2026-11-27,Markowitz,IEF,0.000000
@@ -639,8 +648,8 @@ date,strategy,ticker,weight
 2026-11-27,Markowitz,GLD,0.018654
 2026-11-27,Markowitz,DBC,0.543815
 2026-11-30,Markowitz,SPY,0.000000
-2026-11-30,Markowitz,EFA,0.396806
-2026-11-30,Markowitz,EEM,0.042701
+2026-11-30,Markowitz,EFA,0.396807
+2026-11-30,Markowitz,EEM,0.042700
 2026-11-30,Markowitz,VNQ,0.000000
 2026-11-30,Markowitz,TLT,0.000000
 2026-11-30,Markowitz,IEF,0.000000
@@ -648,59 +657,68 @@ date,strategy,ticker,weight
 2026-11-30,Markowitz,GLD,0.018577
 2026-11-30,Markowitz,DBC,0.541917
 2026-12-01,Markowitz,SPY,0.000000
-2026-12-01,Markowitz,EFA,0.409887
-2026-12-01,Markowitz,EEM,0.085874
+2026-12-01,Markowitz,EFA,0.409861
+2026-12-01,Markowitz,EEM,0.085903
 2026-12-01,Markowitz,VNQ,0.000000
 2026-12-01,Markowitz,TLT,0.000000
 2026-12-01,Markowitz,IEF,0.000000
 2026-12-01,Markowitz,LQD,0.000000
 2026-12-01,Markowitz,GLD,0.000000
-2026-12-01,Markowitz,DBC,0.504239
+2026-12-01,Markowitz,DBC,0.504235
 2026-12-02,Markowitz,SPY,0.000000
-2026-12-02,Markowitz,EFA,0.410277
-2026-12-02,Markowitz,EEM,0.084581
+2026-12-02,Markowitz,EFA,0.410252
+2026-12-02,Markowitz,EEM,0.084610
 2026-12-02,Markowitz,VNQ,0.000000
 2026-12-02,Markowitz,TLT,0.000000
 2026-12-02,Markowitz,IEF,0.000000
 2026-12-02,Markowitz,LQD,0.000000
 2026-12-02,Markowitz,GLD,0.000000
-2026-12-02,Markowitz,DBC,0.505142
+2026-12-02,Markowitz,DBC,0.505138
 2026-12-03,Markowitz,SPY,0.000000
-2026-12-03,Markowitz,EFA,0.411943
-2026-12-03,Markowitz,EEM,0.085634
+2026-12-03,Markowitz,EFA,0.411918
+2026-12-03,Markowitz,EEM,0.085664
 2026-12-03,Markowitz,VNQ,0.000000
 2026-12-03,Markowitz,TLT,0.000000
 2026-12-03,Markowitz,IEF,0.000000
 2026-12-03,Markowitz,LQD,0.000000
 2026-12-03,Markowitz,GLD,0.000000
-2026-12-03,Markowitz,DBC,0.502423
+2026-12-03,Markowitz,DBC,0.502419
 2026-12-04,Markowitz,SPY,0.000000
-2026-12-04,Markowitz,EFA,0.413092
-2026-12-04,Markowitz,EEM,0.084231
+2026-12-04,Markowitz,EFA,0.413067
+2026-12-04,Markowitz,EEM,0.084260
 2026-12-04,Markowitz,VNQ,0.000000
 2026-12-04,Markowitz,TLT,0.000000
 2026-12-04,Markowitz,IEF,0.000000
 2026-12-04,Markowitz,LQD,0.000000
 2026-12-04,Markowitz,GLD,0.000000
-2026-12-04,Markowitz,DBC,0.502678
+2026-12-04,Markowitz,DBC,0.502674
 2026-12-07,Markowitz,SPY,0.000000
-2026-12-07,Markowitz,EFA,0.415967
-2026-12-07,Markowitz,EEM,0.083272
+2026-12-07,Markowitz,EFA,0.415942
+2026-12-07,Markowitz,EEM,0.083301
 2026-12-07,Markowitz,VNQ,0.000000
 2026-12-07,Markowitz,TLT,0.000000
 2026-12-07,Markowitz,IEF,0.000000
 2026-12-07,Markowitz,LQD,0.000000
 2026-12-07,Markowitz,GLD,0.000000
-2026-12-07,Markowitz,DBC,0.500761
+2026-12-07,Markowitz,DBC,0.500757
 2026-12-08,Markowitz,SPY,0.000000
-2026-12-08,Markowitz,EFA,0.415030
-2026-12-08,Markowitz,EEM,0.083618
+2026-12-08,Markowitz,EFA,0.415005
+2026-12-08,Markowitz,EEM,0.083647
 2026-12-08,Markowitz,VNQ,0.000000
 2026-12-08,Markowitz,TLT,0.000000
 2026-12-08,Markowitz,IEF,0.000000
 2026-12-08,Markowitz,LQD,0.000000
 2026-12-08,Markowitz,GLD,0.000000
-2026-12-08,Markowitz,DBC,0.501352
+2026-12-08,Markowitz,DBC,0.501348
+2026-12-09,Markowitz,SPY,0.000000
+2026-12-09,Markowitz,EFA,0.413925
+2026-12-09,Markowitz,EEM,0.084050
+2026-12-09,Markowitz,VNQ,0.000000
+2026-12-09,Markowitz,TLT,0.000000
+2026-12-09,Markowitz,IEF,0.000000
+2026-12-09,Markowitz,LQD,0.000000
+2026-12-09,Markowitz,GLD,0.000000
+2026-12-09,Markowitz,DBC,0.502024
 2026-10-14,Minimum variance,SPY,0.048669
 2026-10-14,Minimum variance,EFA,0.000000
 2026-10-14,Minimum variance,EEM,0.000000
@@ -709,8 +727,8 @@ date,strategy,ticker,weight
 2026-10-14,Minimum variance,IEF,0.821089
 2026-10-14,Minimum variance,LQD,0.000000
 2026-10-14,Minimum variance,GLD,0.000000
-2026-10-14,Minimum variance,DBC,0.130242
-2026-10-15,Minimum variance,SPY,0.048518
+2026-10-14,Minimum variance,DBC,0.130241
+2026-10-15,Minimum variance,SPY,0.048519
 2026-10-15,Minimum variance,EFA,0.000000
 2026-10-15,Minimum variance,EEM,0.000000
 2026-10-15,Minimum variance,VNQ,0.000000
@@ -718,7 +736,7 @@ date,strategy,ticker,weight
 2026-10-15,Minimum variance,IEF,0.822050
 2026-10-15,Minimum variance,LQD,0.000000
 2026-10-15,Minimum variance,GLD,0.000000
-2026-10-15,Minimum variance,DBC,0.129432
+2026-10-15,Minimum variance,DBC,0.129431
 2026-10-16,Minimum variance,SPY,0.047895
 2026-10-16,Minimum variance,EFA,0.000000
 2026-10-16,Minimum variance,EEM,0.000000
@@ -736,8 +754,8 @@ date,strategy,ticker,weight
 2026-10-19,Minimum variance,IEF,0.820671
 2026-10-19,Minimum variance,LQD,0.000000
 2026-10-19,Minimum variance,GLD,0.000000
-2026-10-19,Minimum variance,DBC,0.131081
-2026-10-20,Minimum variance,SPY,0.048347
+2026-10-19,Minimum variance,DBC,0.131080
+2026-10-20,Minimum variance,SPY,0.048348
 2026-10-20,Minimum variance,EFA,0.000000
 2026-10-20,Minimum variance,EEM,0.000000
 2026-10-20,Minimum variance,VNQ,0.000000
@@ -745,8 +763,8 @@ date,strategy,ticker,weight
 2026-10-20,Minimum variance,IEF,0.821167
 2026-10-20,Minimum variance,LQD,0.000000
 2026-10-20,Minimum variance,GLD,0.000000
-2026-10-20,Minimum variance,DBC,0.130486
-2026-10-21,Minimum variance,SPY,0.048611
+2026-10-20,Minimum variance,DBC,0.130485
+2026-10-21,Minimum variance,SPY,0.048612
 2026-10-21,Minimum variance,EFA,0.000000
 2026-10-21,Minimum variance,EEM,0.000000
 2026-10-21,Minimum variance,VNQ,0.000000
@@ -754,8 +772,8 @@ date,strategy,ticker,weight
 2026-10-21,Minimum variance,IEF,0.821149
 2026-10-21,Minimum variance,LQD,0.000000
 2026-10-21,Minimum variance,GLD,0.000000
-2026-10-21,Minimum variance,DBC,0.130240
-2026-10-22,Minimum variance,SPY,0.047631
+2026-10-21,Minimum variance,DBC,0.130239
+2026-10-22,Minimum variance,SPY,0.047632
 2026-10-22,Minimum variance,EFA,0.000000
 2026-10-22,Minimum variance,EEM,0.000000
 2026-10-22,Minimum variance,VNQ,0.000000
@@ -764,7 +782,7 @@ date,strategy,ticker,weight
 2026-10-22,Minimum variance,LQD,0.000000
 2026-10-22,Minimum variance,GLD,0.000000
 2026-10-22,Minimum variance,DBC,0.129408
-2026-10-23,Minimum variance,SPY,0.047361
+2026-10-23,Minimum variance,SPY,0.047362
 2026-10-23,Minimum variance,EFA,0.000000
 2026-10-23,Minimum variance,EEM,0.000000
 2026-10-23,Minimum variance,VNQ,0.000000
@@ -772,7 +790,7 @@ date,strategy,ticker,weight
 2026-10-23,Minimum variance,IEF,0.821245
 2026-10-23,Minimum variance,LQD,0.000000
 2026-10-23,Minimum variance,GLD,0.000000
-2026-10-23,Minimum variance,DBC,0.131394
+2026-10-23,Minimum variance,DBC,0.131393
 2026-10-26,Minimum variance,SPY,0.047711
 2026-10-26,Minimum variance,EFA,0.000000
 2026-10-26,Minimum variance,EEM,0.000000
@@ -782,7 +800,7 @@ date,strategy,ticker,weight
 2026-10-26,Minimum variance,LQD,0.000000
 2026-10-26,Minimum variance,GLD,0.000000
 2026-10-26,Minimum variance,DBC,0.130195
-2026-10-27,Minimum variance,SPY,0.048007
+2026-10-27,Minimum variance,SPY,0.048008
 2026-10-27,Minimum variance,EFA,0.000000
 2026-10-27,Minimum variance,EEM,0.000000
 2026-10-27,Minimum variance,VNQ,0.000000
@@ -790,8 +808,8 @@ date,strategy,ticker,weight
 2026-10-27,Minimum variance,IEF,0.822413
 2026-10-27,Minimum variance,LQD,0.000000
 2026-10-27,Minimum variance,GLD,0.000000
-2026-10-27,Minimum variance,DBC,0.129580
-2026-10-28,Minimum variance,SPY,0.048238
+2026-10-27,Minimum variance,DBC,0.129579
+2026-10-28,Minimum variance,SPY,0.048239
 2026-10-28,Minimum variance,EFA,0.000000
 2026-10-28,Minimum variance,EEM,0.000000
 2026-10-28,Minimum variance,VNQ,0.000000
@@ -799,8 +817,8 @@ date,strategy,ticker,weight
 2026-10-28,Minimum variance,IEF,0.821272
 2026-10-28,Minimum variance,LQD,0.000000
 2026-10-28,Minimum variance,GLD,0.000000
-2026-10-28,Minimum variance,DBC,0.130490
-2026-10-29,Minimum variance,SPY,0.047902
+2026-10-28,Minimum variance,DBC,0.130489
+2026-10-29,Minimum variance,SPY,0.047903
 2026-10-29,Minimum variance,EFA,0.000000
 2026-10-29,Minimum variance,EEM,0.000000
 2026-10-29,Minimum variance,VNQ,0.000000
@@ -809,7 +827,7 @@ date,strategy,ticker,weight
 2026-10-29,Minimum variance,LQD,0.000000
 2026-10-29,Minimum variance,GLD,0.000000
 2026-10-29,Minimum variance,DBC,0.129809
-2026-10-30,Minimum variance,SPY,0.046897
+2026-10-30,Minimum variance,SPY,0.046898
 2026-10-30,Minimum variance,EFA,0.000000
 2026-10-30,Minimum variance,EEM,0.000000
 2026-10-30,Minimum variance,VNQ,0.000000
@@ -823,10 +841,10 @@ date,strategy,ticker,weight
 2026-11-02,Minimum variance,EEM,0.000000
 2026-11-02,Minimum variance,VNQ,0.000000
 2026-11-02,Minimum variance,TLT,0.000000
-2026-11-02,Minimum variance,IEF,0.816142
+2026-11-02,Minimum variance,IEF,0.816143
 2026-11-02,Minimum variance,LQD,0.000000
 2026-11-02,Minimum variance,GLD,0.000000
-2026-11-02,Minimum variance,DBC,0.131142
+2026-11-02,Minimum variance,DBC,0.131141
 2026-11-03,Minimum variance,SPY,0.053030
 2026-11-03,Minimum variance,EFA,0.000000
 2026-11-03,Minimum variance,EEM,0.000000
@@ -835,7 +853,7 @@ date,strategy,ticker,weight
 2026-11-03,Minimum variance,IEF,0.815520
 2026-11-03,Minimum variance,LQD,0.000000
 2026-11-03,Minimum variance,GLD,0.000000
-2026-11-03,Minimum variance,DBC,0.131450
+2026-11-03,Minimum variance,DBC,0.131449
 2026-11-04,Minimum variance,SPY,0.053869
 2026-11-04,Minimum variance,EFA,0.000000
 2026-11-04,Minimum variance,EEM,0.000000
@@ -854,7 +872,7 @@ date,strategy,ticker,weight
 2026-11-05,Minimum variance,LQD,0.000000
 2026-11-05,Minimum variance,GLD,0.000000
 2026-11-05,Minimum variance,DBC,0.127288
-2026-11-06,Minimum variance,SPY,0.051624
+2026-11-06,Minimum variance,SPY,0.051625
 2026-11-06,Minimum variance,EFA,0.000000
 2026-11-06,Minimum variance,EEM,0.000000
 2026-11-06,Minimum variance,VNQ,0.000000
@@ -880,8 +898,8 @@ date,strategy,ticker,weight
 2026-11-10,Minimum variance,IEF,0.821126
 2026-11-10,Minimum variance,LQD,0.000000
 2026-11-10,Minimum variance,GLD,0.000000
-2026-11-10,Minimum variance,DBC,0.125706
-2026-11-11,Minimum variance,SPY,0.053848
+2026-11-10,Minimum variance,DBC,0.125705
+2026-11-11,Minimum variance,SPY,0.053849
 2026-11-11,Minimum variance,EFA,0.000000
 2026-11-11,Minimum variance,EEM,0.000000
 2026-11-11,Minimum variance,VNQ,0.000000
@@ -889,8 +907,8 @@ date,strategy,ticker,weight
 2026-11-11,Minimum variance,IEF,0.820169
 2026-11-11,Minimum variance,LQD,0.000000
 2026-11-11,Minimum variance,GLD,0.000000
-2026-11-11,Minimum variance,DBC,0.125983
-2026-11-12,Minimum variance,SPY,0.054008
+2026-11-11,Minimum variance,DBC,0.125982
+2026-11-12,Minimum variance,SPY,0.054009
 2026-11-12,Minimum variance,EFA,0.000000
 2026-11-12,Minimum variance,EEM,0.000000
 2026-11-12,Minimum variance,VNQ,0.000000
@@ -899,7 +917,7 @@ date,strategy,ticker,weight
 2026-11-12,Minimum variance,LQD,0.000000
 2026-11-12,Minimum variance,GLD,0.000000
 2026-11-12,Minimum variance,DBC,0.127093
-2026-11-13,Minimum variance,SPY,0.053932
+2026-11-13,Minimum variance,SPY,0.053933
 2026-11-13,Minimum variance,EFA,0.000000
 2026-11-13,Minimum variance,EEM,0.000000
 2026-11-13,Minimum variance,VNQ,0.000000
@@ -935,7 +953,7 @@ date,strategy,ticker,weight
 2026-11-18,Minimum variance,LQD,0.000000
 2026-11-18,Minimum variance,GLD,0.000000
 2026-11-18,Minimum variance,DBC,0.121763
-2026-11-19,Minimum variance,SPY,0.051204
+2026-11-19,Minimum variance,SPY,0.051205
 2026-11-19,Minimum variance,EFA,0.000000
 2026-11-19,Minimum variance,EEM,0.000000
 2026-11-19,Minimum variance,VNQ,0.000000
@@ -961,7 +979,7 @@ date,strategy,ticker,weight
 2026-11-23,Minimum variance,IEF,0.829313
 2026-11-23,Minimum variance,LQD,0.000000
 2026-11-23,Minimum variance,GLD,0.000000
-2026-11-23,Minimum variance,DBC,0.119323
+2026-11-23,Minimum variance,DBC,0.119322
 2026-11-24,Minimum variance,SPY,0.051145
 2026-11-24,Minimum variance,EFA,0.000000
 2026-11-24,Minimum variance,EEM,0.000000
@@ -970,7 +988,7 @@ date,strategy,ticker,weight
 2026-11-24,Minimum variance,IEF,0.829792
 2026-11-24,Minimum variance,LQD,0.000000
 2026-11-24,Minimum variance,GLD,0.000000
-2026-11-24,Minimum variance,DBC,0.119064
+2026-11-24,Minimum variance,DBC,0.119063
 2026-11-25,Minimum variance,SPY,0.050761
 2026-11-25,Minimum variance,EFA,0.000000
 2026-11-25,Minimum variance,EEM,0.000000
@@ -979,7 +997,7 @@ date,strategy,ticker,weight
 2026-11-25,Minimum variance,IEF,0.829745
 2026-11-25,Minimum variance,LQD,0.000000
 2026-11-25,Minimum variance,GLD,0.000000
-2026-11-25,Minimum variance,DBC,0.119494
+2026-11-25,Minimum variance,DBC,0.119493
 2026-11-27,Minimum variance,SPY,0.051669
 2026-11-27,Minimum variance,EFA,0.000000
 2026-11-27,Minimum variance,EEM,0.000000
@@ -988,7 +1006,7 @@ date,strategy,ticker,weight
 2026-11-27,Minimum variance,IEF,0.827497
 2026-11-27,Minimum variance,LQD,0.000000
 2026-11-27,Minimum variance,GLD,0.000000
-2026-11-27,Minimum variance,DBC,0.120835
+2026-11-27,Minimum variance,DBC,0.120834
 2026-11-30,Minimum variance,SPY,0.052031
 2026-11-30,Minimum variance,EFA,0.000000
 2026-11-30,Minimum variance,EEM,0.000000
@@ -998,84 +1016,93 @@ date,strategy,ticker,weight
 2026-11-30,Minimum variance,LQD,0.000000
 2026-11-30,Minimum variance,GLD,0.000000
 2026-11-30,Minimum variance,DBC,0.120180
-2026-12-01,Minimum variance,SPY,0.052086
+2026-12-01,Minimum variance,SPY,0.051279
 2026-12-01,Minimum variance,EFA,0.000000
 2026-12-01,Minimum variance,EEM,0.000000
 2026-12-01,Minimum variance,VNQ,0.000000
 2026-12-01,Minimum variance,TLT,0.000000
-2026-12-01,Minimum variance,IEF,0.811723
+2026-12-01,Minimum variance,IEF,0.813468
 2026-12-01,Minimum variance,LQD,0.000000
 2026-12-01,Minimum variance,GLD,0.000000
-2026-12-01,Minimum variance,DBC,0.136191
-2026-12-02,Minimum variance,SPY,0.052058
+2026-12-01,Minimum variance,DBC,0.135252
+2026-12-02,Minimum variance,SPY,0.051253
 2026-12-02,Minimum variance,EFA,0.000000
 2026-12-02,Minimum variance,EEM,0.000000
 2026-12-02,Minimum variance,VNQ,0.000000
 2026-12-02,Minimum variance,TLT,0.000000
-2026-12-02,Minimum variance,IEF,0.810514
+2026-12-02,Minimum variance,IEF,0.812265
 2026-12-02,Minimum variance,LQD,0.000000
 2026-12-02,Minimum variance,GLD,0.000000
-2026-12-02,Minimum variance,DBC,0.137428
-2026-12-03,Minimum variance,SPY,0.052146
+2026-12-02,Minimum variance,DBC,0.136482
+2026-12-03,Minimum variance,SPY,0.051339
 2026-12-03,Minimum variance,EFA,0.000000
 2026-12-03,Minimum variance,EEM,0.000000
 2026-12-03,Minimum variance,VNQ,0.000000
 2026-12-03,Minimum variance,TLT,0.000000
-2026-12-03,Minimum variance,IEF,0.811348
+2026-12-03,Minimum variance,IEF,0.813096
 2026-12-03,Minimum variance,LQD,0.000000
 2026-12-03,Minimum variance,GLD,0.000000
-2026-12-03,Minimum variance,DBC,0.136506
-2026-12-04,Minimum variance,SPY,0.051224
+2026-12-03,Minimum variance,DBC,0.135566
+2026-12-04,Minimum variance,SPY,0.050430
 2026-12-04,Minimum variance,EFA,0.000000
 2026-12-04,Minimum variance,EEM,0.000000
 2026-12-04,Minimum variance,VNQ,0.000000
 2026-12-04,Minimum variance,TLT,0.000000
-2026-12-04,Minimum variance,IEF,0.813547
+2026-12-04,Minimum variance,IEF,0.815276
 2026-12-04,Minimum variance,LQD,0.000000
 2026-12-04,Minimum variance,GLD,0.000000
-2026-12-04,Minimum variance,DBC,0.135229
-2026-12-07,Minimum variance,SPY,0.050796
+2026-12-04,Minimum variance,DBC,0.134294
+2026-12-07,Minimum variance,SPY,0.050007
 2026-12-07,Minimum variance,EFA,0.000000
 2026-12-07,Minimum variance,EEM,0.000000
 2026-12-07,Minimum variance,VNQ,0.000000
 2026-12-07,Minimum variance,TLT,0.000000
-2026-12-07,Minimum variance,IEF,0.815316
+2026-12-07,Minimum variance,IEF,0.817033
 2026-12-07,Minimum variance,LQD,0.000000
 2026-12-07,Minimum variance,GLD,0.000000
-2026-12-07,Minimum variance,DBC,0.133888
-2026-12-08,Minimum variance,SPY,0.051031
+2026-12-07,Minimum variance,DBC,0.132959
+2026-12-08,Minimum variance,SPY,0.050240
 2026-12-08,Minimum variance,EFA,0.000000
 2026-12-08,Minimum variance,EEM,0.000000
 2026-12-08,Minimum variance,VNQ,0.000000
 2026-12-08,Minimum variance,TLT,0.000000
-2026-12-08,Minimum variance,IEF,0.814557
+2026-12-08,Minimum variance,IEF,0.816280
 2026-12-08,Minimum variance,LQD,0.000000
 2026-12-08,Minimum variance,GLD,0.000000
-2026-12-08,Minimum variance,DBC,0.134411
+2026-12-08,Minimum variance,DBC,0.133480
+2026-12-09,Minimum variance,SPY,0.050047
+2026-12-09,Minimum variance,EFA,0.000000
+2026-12-09,Minimum variance,EEM,0.000000
+2026-12-09,Minimum variance,VNQ,0.000000
+2026-12-09,Minimum variance,TLT,0.000000
+2026-12-09,Minimum variance,IEF,0.816201
+2026-12-09,Minimum variance,LQD,0.000000
+2026-12-09,Minimum variance,GLD,0.000000
+2026-12-09,Minimum variance,DBC,0.133752
 2026-10-14,Robust mean-variance,SPY,0.081510
 2026-10-14,Robust mean-variance,EFA,0.000000
 2026-10-14,Robust mean-variance,EEM,0.000000
 2026-10-14,Robust mean-variance,VNQ,0.000000
 2026-10-14,Robust mean-variance,TLT,0.000000
-2026-10-14,Robust mean-variance,IEF,0.747618
+2026-10-14,Robust mean-variance,IEF,0.747619
 2026-10-14,Robust mean-variance,LQD,0.000000
 2026-10-14,Robust mean-variance,GLD,0.000000
 2026-10-14,Robust mean-variance,DBC,0.170872
-2026-10-15,Robust mean-variance,SPY,0.081294
+2026-10-15,Robust mean-variance,SPY,0.081293
 2026-10-15,Robust mean-variance,EFA,0.000000
 2026-10-15,Robust mean-variance,EEM,0.000000
 2026-10-15,Robust mean-variance,VNQ,0.000000
 2026-10-15,Robust mean-variance,TLT,0.000000
-2026-10-15,Robust mean-variance,IEF,0.748822
+2026-10-15,Robust mean-variance,IEF,0.748823
 2026-10-15,Robust mean-variance,LQD,0.000000
 2026-10-15,Robust mean-variance,GLD,0.000000
 2026-10-15,Robust mean-variance,DBC,0.169884
-2026-10-16,Robust mean-variance,SPY,0.080240
+2026-10-16,Robust mean-variance,SPY,0.080239
 2026-10-16,Robust mean-variance,EFA,0.000000
 2026-10-16,Robust mean-variance,EEM,0.000000
 2026-10-16,Robust mean-variance,VNQ,0.000000
 2026-10-16,Robust mean-variance,TLT,0.000000
-2026-10-16,Robust mean-variance,IEF,0.747962
+2026-10-16,Robust mean-variance,IEF,0.747963
 2026-10-16,Robust mean-variance,LQD,0.000000
 2026-10-16,Robust mean-variance,GLD,0.000000
 2026-10-16,Robust mean-variance,DBC,0.171798
@@ -1084,7 +1111,7 @@ date,strategy,ticker,weight
 2026-10-19,Robust mean-variance,EEM,0.000000
 2026-10-19,Robust mean-variance,VNQ,0.000000
 2026-10-19,Robust mean-variance,TLT,0.000000
-2026-10-19,Robust mean-variance,IEF,0.747226
+2026-10-19,Robust mean-variance,IEF,0.747227
 2026-10-19,Robust mean-variance,LQD,0.000000
 2026-10-19,Robust mean-variance,GLD,0.000000
 2026-10-19,Robust mean-variance,DBC,0.171970
@@ -1093,19 +1120,19 @@ date,strategy,ticker,weight
 2026-10-20,Robust mean-variance,EEM,0.000000
 2026-10-20,Robust mean-variance,VNQ,0.000000
 2026-10-20,Robust mean-variance,TLT,0.000000
-2026-10-20,Robust mean-variance,IEF,0.747799
+2026-10-20,Robust mean-variance,IEF,0.747800
 2026-10-20,Robust mean-variance,LQD,0.000000
 2026-10-20,Robust mean-variance,GLD,0.000000
-2026-10-20,Robust mean-variance,DBC,0.171217
+2026-10-20,Robust mean-variance,DBC,0.171216
 2026-10-21,Robust mean-variance,SPY,0.081417
 2026-10-21,Robust mean-variance,EFA,0.000000
 2026-10-21,Robust mean-variance,EEM,0.000000
 2026-10-21,Robust mean-variance,VNQ,0.000000
 2026-10-21,Robust mean-variance,TLT,0.000000
-2026-10-21,Robust mean-variance,IEF,0.747706
+2026-10-21,Robust mean-variance,IEF,0.747707
 2026-10-21,Robust mean-variance,LQD,0.000000
 2026-10-21,Robust mean-variance,GLD,0.000000
-2026-10-21,Robust mean-variance,DBC,0.170877
+2026-10-21,Robust mean-variance,DBC,0.170876
 2026-10-22,Robust mean-variance,SPY,0.079862
 2026-10-22,Robust mean-variance,EFA,0.000000
 2026-10-22,Robust mean-variance,EEM,0.000000
@@ -1120,7 +1147,7 @@ date,strategy,ticker,weight
 2026-10-23,Robust mean-variance,EEM,0.000000
 2026-10-23,Robust mean-variance,VNQ,0.000000
 2026-10-23,Robust mean-variance,TLT,0.000000
-2026-10-23,Robust mean-variance,IEF,0.748161
+2026-10-23,Robust mean-variance,IEF,0.748162
 2026-10-23,Robust mean-variance,LQD,0.000000
 2026-10-23,Robust mean-variance,GLD,0.000000
 2026-10-23,Robust mean-variance,DBC,0.172475
@@ -1132,25 +1159,25 @@ date,strategy,ticker,weight
 2026-10-26,Robust mean-variance,IEF,0.749096
 2026-10-26,Robust mean-variance,LQD,0.000000
 2026-10-26,Robust mean-variance,GLD,0.000000
-2026-10-26,Robust mean-variance,DBC,0.170939
+2026-10-26,Robust mean-variance,DBC,0.170938
 2026-10-27,Robust mean-variance,SPY,0.080464
 2026-10-27,Robust mean-variance,EFA,0.000000
 2026-10-27,Robust mean-variance,EEM,0.000000
 2026-10-27,Robust mean-variance,VNQ,0.000000
 2026-10-27,Robust mean-variance,TLT,0.000000
-2026-10-27,Robust mean-variance,IEF,0.749401
+2026-10-27,Robust mean-variance,IEF,0.749402
 2026-10-27,Robust mean-variance,LQD,0.000000
 2026-10-27,Robust mean-variance,GLD,0.000000
-2026-10-27,Robust mean-variance,DBC,0.170135
+2026-10-27,Robust mean-variance,DBC,0.170134
 2026-10-28,Robust mean-variance,SPY,0.080807
 2026-10-28,Robust mean-variance,EFA,0.000000
 2026-10-28,Robust mean-variance,EEM,0.000000
 2026-10-28,Robust mean-variance,VNQ,0.000000
 2026-10-28,Robust mean-variance,TLT,0.000000
-2026-10-28,Robust mean-variance,IEF,0.747956
+2026-10-28,Robust mean-variance,IEF,0.747957
 2026-10-28,Robust mean-variance,LQD,0.000000
 2026-10-28,Robust mean-variance,GLD,0.000000
-2026-10-28,Robust mean-variance,DBC,0.171237
+2026-10-28,Robust mean-variance,DBC,0.171236
 2026-10-29,Robust mean-variance,SPY,0.080287
 2026-10-29,Robust mean-variance,EFA,0.000000
 2026-10-29,Robust mean-variance,EEM,0.000000
@@ -1159,26 +1186,26 @@ date,strategy,ticker,weight
 2026-10-29,Robust mean-variance,IEF,0.749279
 2026-10-29,Robust mean-variance,LQD,0.000000
 2026-10-29,Robust mean-variance,GLD,0.000000
-2026-10-29,Robust mean-variance,DBC,0.170434
+2026-10-29,Robust mean-variance,DBC,0.170433
 2026-10-30,Robust mean-variance,SPY,0.078690
 2026-10-30,Robust mean-variance,EFA,0.000000
 2026-10-30,Robust mean-variance,EEM,0.000000
 2026-10-30,Robust mean-variance,VNQ,0.000000
 2026-10-30,Robust mean-variance,TLT,0.000000
-2026-10-30,Robust mean-variance,IEF,0.751806
+2026-10-30,Robust mean-variance,IEF,0.751807
 2026-10-30,Robust mean-variance,LQD,0.000000
 2026-10-30,Robust mean-variance,GLD,0.000000
-2026-10-30,Robust mean-variance,DBC,0.169504
+2026-10-30,Robust mean-variance,DBC,0.169503
 2026-11-02,Robust mean-variance,SPY,0.074087
 2026-11-02,Robust mean-variance,EFA,0.000000
 2026-11-02,Robust mean-variance,EEM,0.000000
 2026-11-02,Robust mean-variance,VNQ,0.000000
 2026-11-02,Robust mean-variance,TLT,0.000000
-2026-11-02,Robust mean-variance,IEF,0.756803
+2026-11-02,Robust mean-variance,IEF,0.756804
 2026-11-02,Robust mean-variance,LQD,0.000000
 2026-11-02,Robust mean-variance,GLD,0.000000
 2026-11-02,Robust mean-variance,DBC,0.169109
-2026-11-03,Robust mean-variance,SPY,0.074510
+2026-11-03,Robust mean-variance,SPY,0.074509
 2026-11-03,Robust mean-variance,EFA,0.000000
 2026-11-03,Robust mean-variance,EEM,0.000000
 2026-11-03,Robust mean-variance,VNQ,0.000000
@@ -1186,7 +1213,7 @@ date,strategy,ticker,weight
 2026-11-03,Robust mean-variance,IEF,0.756029
 2026-11-03,Robust mean-variance,LQD,0.000000
 2026-11-03,Robust mean-variance,GLD,0.000000
-2026-11-03,Robust mean-variance,DBC,0.169462
+2026-11-03,Robust mean-variance,DBC,0.169461
 2026-11-04,Robust mean-variance,SPY,0.075788
 2026-11-04,Robust mean-variance,EFA,0.000000
 2026-11-04,Robust mean-variance,EEM,0.000000
@@ -1201,11 +1228,11 @@ date,strategy,ticker,weight
 2026-11-05,Robust mean-variance,EEM,0.000000
 2026-11-05,Robust mean-variance,VNQ,0.000000
 2026-11-05,Robust mean-variance,TLT,0.000000
-2026-11-05,Robust mean-variance,IEF,0.763096
+2026-11-05,Robust mean-variance,IEF,0.763097
 2026-11-05,Robust mean-variance,LQD,0.000000
 2026-11-05,Robust mean-variance,GLD,0.000000
 2026-11-05,Robust mean-variance,DBC,0.164470
-2026-11-06,Robust mean-variance,SPY,0.072684
+2026-11-06,Robust mean-variance,SPY,0.072683
 2026-11-06,Robust mean-variance,EFA,0.000000
 2026-11-06,Robust mean-variance,EEM,0.000000
 2026-11-06,Robust mean-variance,VNQ,0.000000
@@ -1213,8 +1240,8 @@ date,strategy,ticker,weight
 2026-11-06,Robust mean-variance,IEF,0.762428
 2026-11-06,Robust mean-variance,LQD,0.000000
 2026-11-06,Robust mean-variance,GLD,0.000000
-2026-11-06,Robust mean-variance,DBC,0.164889
-2026-11-09,Robust mean-variance,SPY,0.074531
+2026-11-06,Robust mean-variance,DBC,0.164888
+2026-11-09,Robust mean-variance,SPY,0.074530
 2026-11-09,Robust mean-variance,EFA,0.000000
 2026-11-09,Robust mean-variance,EEM,0.000000
 2026-11-09,Robust mean-variance,VNQ,0.000000
@@ -1222,22 +1249,22 @@ date,strategy,ticker,weight
 2026-11-09,Robust mean-variance,IEF,0.763232
 2026-11-09,Robust mean-variance,LQD,0.000000
 2026-11-09,Robust mean-variance,GLD,0.000000
-2026-11-09,Robust mean-variance,DBC,0.162238
-2026-11-10,Robust mean-variance,SPY,0.074855
+2026-11-09,Robust mean-variance,DBC,0.162237
+2026-11-10,Robust mean-variance,SPY,0.074854
 2026-11-10,Robust mean-variance,EFA,0.000000
 2026-11-10,Robust mean-variance,EEM,0.000000
 2026-11-10,Robust mean-variance,VNQ,0.000000
 2026-11-10,Robust mean-variance,TLT,0.000000
-2026-11-10,Robust mean-variance,IEF,0.762761
+2026-11-10,Robust mean-variance,IEF,0.762762
 2026-11-10,Robust mean-variance,LQD,0.000000
 2026-11-10,Robust mean-variance,GLD,0.000000
 2026-11-10,Robust mean-variance,DBC,0.162384
-2026-11-11,Robust mean-variance,SPY,0.075780
+2026-11-11,Robust mean-variance,SPY,0.075779
 2026-11-11,Robust mean-variance,EFA,0.000000
 2026-11-11,Robust mean-variance,EEM,0.000000
 2026-11-11,Robust mean-variance,VNQ,0.000000
 2026-11-11,Robust mean-variance,TLT,0.000000
-2026-11-11,Robust mean-variance,IEF,0.761548
+2026-11-11,Robust mean-variance,IEF,0.761549
 2026-11-11,Robust mean-variance,LQD,0.000000
 2026-11-11,Robust mean-variance,GLD,0.000000
 2026-11-11,Robust mean-variance,DBC,0.162672
@@ -1246,16 +1273,16 @@ date,strategy,ticker,weight
 2026-11-12,Robust mean-variance,EEM,0.000000
 2026-11-12,Robust mean-variance,VNQ,0.000000
 2026-11-12,Robust mean-variance,TLT,0.000000
-2026-11-12,Robust mean-variance,IEF,0.760004
+2026-11-12,Robust mean-variance,IEF,0.760005
 2026-11-12,Robust mean-variance,LQD,0.000000
 2026-11-12,Robust mean-variance,GLD,0.000000
-2026-11-12,Robust mean-variance,DBC,0.164028
+2026-11-12,Robust mean-variance,DBC,0.164027
 2026-11-13,Robust mean-variance,SPY,0.075870
 2026-11-13,Robust mean-variance,EFA,0.000000
 2026-11-13,Robust mean-variance,EEM,0.000000
 2026-11-13,Robust mean-variance,VNQ,0.000000
 2026-11-13,Robust mean-variance,TLT,0.000000
-2026-11-13,Robust mean-variance,IEF,0.760355
+2026-11-13,Robust mean-variance,IEF,0.760356
 2026-11-13,Robust mean-variance,LQD,0.000000
 2026-11-13,Robust mean-variance,GLD,0.000000
 2026-11-13,Robust mean-variance,DBC,0.163775
@@ -1264,7 +1291,7 @@ date,strategy,ticker,weight
 2026-11-16,Robust mean-variance,EEM,0.000000
 2026-11-16,Robust mean-variance,VNQ,0.000000
 2026-11-16,Robust mean-variance,TLT,0.000000
-2026-11-16,Robust mean-variance,IEF,0.764056
+2026-11-16,Robust mean-variance,IEF,0.764057
 2026-11-16,Robust mean-variance,LQD,0.000000
 2026-11-16,Robust mean-variance,GLD,0.000000
 2026-11-16,Robust mean-variance,DBC,0.161327
@@ -1273,7 +1300,7 @@ date,strategy,ticker,weight
 2026-11-17,Robust mean-variance,EEM,0.000000
 2026-11-17,Robust mean-variance,VNQ,0.000000
 2026-11-17,Robust mean-variance,TLT,0.000000
-2026-11-17,Robust mean-variance,IEF,0.765218
+2026-11-17,Robust mean-variance,IEF,0.765219
 2026-11-17,Robust mean-variance,LQD,0.000000
 2026-11-17,Robust mean-variance,GLD,0.000000
 2026-11-17,Robust mean-variance,DBC,0.160949
@@ -1286,16 +1313,16 @@ date,strategy,ticker,weight
 2026-11-18,Robust mean-variance,LQD,0.000000
 2026-11-18,Robust mean-variance,GLD,0.000000
 2026-11-18,Robust mean-variance,DBC,0.157584
-2026-11-19,Robust mean-variance,SPY,0.072252
+2026-11-19,Robust mean-variance,SPY,0.072251
 2026-11-19,Robust mean-variance,EFA,0.000000
 2026-11-19,Robust mean-variance,EEM,0.000000
 2026-11-19,Robust mean-variance,VNQ,0.000000
 2026-11-19,Robust mean-variance,TLT,0.000000
-2026-11-19,Robust mean-variance,IEF,0.769642
+2026-11-19,Robust mean-variance,IEF,0.769643
 2026-11-19,Robust mean-variance,LQD,0.000000
 2026-11-19,Robust mean-variance,GLD,0.000000
 2026-11-19,Robust mean-variance,DBC,0.158106
-2026-11-20,Robust mean-variance,SPY,0.069427
+2026-11-20,Robust mean-variance,SPY,0.069426
 2026-11-20,Robust mean-variance,EFA,0.000000
 2026-11-20,Robust mean-variance,EEM,0.000000
 2026-11-20,Robust mean-variance,VNQ,0.000000
@@ -1303,106 +1330,115 @@ date,strategy,ticker,weight
 2026-11-20,Robust mean-variance,IEF,0.774506
 2026-11-20,Robust mean-variance,LQD,0.000000
 2026-11-20,Robust mean-variance,GLD,0.000000
-2026-11-20,Robust mean-variance,DBC,0.156068
-2026-11-23,Robust mean-variance,SPY,0.072546
+2026-11-20,Robust mean-variance,DBC,0.156067
+2026-11-23,Robust mean-variance,SPY,0.072545
 2026-11-23,Robust mean-variance,EFA,0.000000
 2026-11-23,Robust mean-variance,EEM,0.000000
 2026-11-23,Robust mean-variance,VNQ,0.000000
 2026-11-23,Robust mean-variance,TLT,0.000000
-2026-11-23,Robust mean-variance,IEF,0.772824
+2026-11-23,Robust mean-variance,IEF,0.772825
 2026-11-23,Robust mean-variance,LQD,0.000000
 2026-11-23,Robust mean-variance,GLD,0.000000
 2026-11-23,Robust mean-variance,DBC,0.154630
-2026-11-24,Robust mean-variance,SPY,0.072250
+2026-11-24,Robust mean-variance,SPY,0.072249
 2026-11-24,Robust mean-variance,EFA,0.000000
 2026-11-24,Robust mean-variance,EEM,0.000000
 2026-11-24,Robust mean-variance,VNQ,0.000000
 2026-11-24,Robust mean-variance,TLT,0.000000
-2026-11-24,Robust mean-variance,IEF,0.773425
+2026-11-24,Robust mean-variance,IEF,0.773426
 2026-11-24,Robust mean-variance,LQD,0.000000
 2026-11-24,Robust mean-variance,GLD,0.000000
 2026-11-24,Robust mean-variance,DBC,0.154325
-2026-11-25,Robust mean-variance,SPY,0.071710
+2026-11-25,Robust mean-variance,SPY,0.071709
 2026-11-25,Robust mean-variance,EFA,0.000000
 2026-11-25,Robust mean-variance,EEM,0.000000
 2026-11-25,Robust mean-variance,VNQ,0.000000
 2026-11-25,Robust mean-variance,TLT,0.000000
-2026-11-25,Robust mean-variance,IEF,0.773403
+2026-11-25,Robust mean-variance,IEF,0.773404
 2026-11-25,Robust mean-variance,LQD,0.000000
 2026-11-25,Robust mean-variance,GLD,0.000000
 2026-11-25,Robust mean-variance,DBC,0.154887
-2026-11-27,Robust mean-variance,SPY,0.072925
+2026-11-27,Robust mean-variance,SPY,0.072924
 2026-11-27,Robust mean-variance,EFA,0.000000
 2026-11-27,Robust mean-variance,EEM,0.000000
 2026-11-27,Robust mean-variance,VNQ,0.000000
 2026-11-27,Robust mean-variance,TLT,0.000000
-2026-11-27,Robust mean-variance,IEF,0.770595
+2026-11-27,Robust mean-variance,IEF,0.770596
 2026-11-27,Robust mean-variance,LQD,0.000000
 2026-11-27,Robust mean-variance,GLD,0.000000
-2026-11-27,Robust mean-variance,DBC,0.156481
-2026-11-30,Robust mean-variance,SPY,0.073440
+2026-11-27,Robust mean-variance,DBC,0.156480
+2026-11-30,Robust mean-variance,SPY,0.073439
 2026-11-30,Robust mean-variance,EFA,0.000000
 2026-11-30,Robust mean-variance,EEM,0.000000
 2026-11-30,Robust mean-variance,VNQ,0.000000
 2026-11-30,Robust mean-variance,TLT,0.000000
-2026-11-30,Robust mean-variance,IEF,0.770917
+2026-11-30,Robust mean-variance,IEF,0.770918
 2026-11-30,Robust mean-variance,LQD,0.000000
 2026-11-30,Robust mean-variance,GLD,0.000000
 2026-11-30,Robust mean-variance,DBC,0.155643
-2026-12-01,Robust mean-variance,SPY,0.056598
-2026-12-01,Robust mean-variance,EFA,0.012557
+2026-12-01,Robust mean-variance,SPY,0.056325
+2026-12-01,Robust mean-variance,EFA,0.010784
 2026-12-01,Robust mean-variance,EEM,0.000000
 2026-12-01,Robust mean-variance,VNQ,0.000000
 2026-12-01,Robust mean-variance,TLT,0.000000
-2026-12-01,Robust mean-variance,IEF,0.761752
+2026-12-01,Robust mean-variance,IEF,0.765598
 2026-12-01,Robust mean-variance,LQD,0.000000
 2026-12-01,Robust mean-variance,GLD,0.000000
-2026-12-01,Robust mean-variance,DBC,0.169093
-2026-12-02,Robust mean-variance,SPY,0.056541
-2026-12-02,Robust mean-variance,EFA,0.012655
+2026-12-01,Robust mean-variance,DBC,0.167292
+2026-12-02,Robust mean-variance,SPY,0.056270
+2026-12-02,Robust mean-variance,EFA,0.010868
 2026-12-02,Robust mean-variance,EEM,0.000000
 2026-12-02,Robust mean-variance,VNQ,0.000000
 2026-12-02,Robust mean-variance,TLT,0.000000
-2026-12-02,Robust mean-variance,IEF,0.760257
+2026-12-02,Robust mean-variance,IEF,0.764123
 2026-12-02,Robust mean-variance,LQD,0.000000
 2026-12-02,Robust mean-variance,GLD,0.000000
-2026-12-02,Robust mean-variance,DBC,0.170547
-2026-12-03,Robust mean-variance,SPY,0.056650
-2026-12-03,Robust mean-variance,EFA,0.012692
+2026-12-02,Robust mean-variance,DBC,0.168738
+2026-12-03,Robust mean-variance,SPY,0.056378
+2026-12-03,Robust mean-variance,EFA,0.010900
 2026-12-03,Robust mean-variance,EEM,0.000000
 2026-12-03,Robust mean-variance,VNQ,0.000000
 2026-12-03,Robust mean-variance,TLT,0.000000
-2026-12-03,Robust mean-variance,IEF,0.761216
+2026-12-03,Robust mean-variance,IEF,0.765079
 2026-12-03,Robust mean-variance,LQD,0.000000
 2026-12-03,Robust mean-variance,GLD,0.000000
-2026-12-03,Robust mean-variance,DBC,0.169443
-2026-12-04,Robust mean-variance,SPY,0.055683
-2026-12-04,Robust mean-variance,EFA,0.012610
+2026-12-03,Robust mean-variance,DBC,0.167643
+2026-12-04,Robust mean-variance,SPY,0.055413
+2026-12-04,Robust mean-variance,EFA,0.010829
 2026-12-04,Robust mean-variance,EEM,0.000000
 2026-12-04,Robust mean-variance,VNQ,0.000000
 2026-12-04,Robust mean-variance,TLT,0.000000
-2026-12-04,Robust mean-variance,IEF,0.763747
+2026-12-04,Robust mean-variance,IEF,0.767588
 2026-12-04,Robust mean-variance,LQD,0.000000
 2026-12-04,Robust mean-variance,GLD,0.000000
-2026-12-04,Robust mean-variance,DBC,0.167961
-2026-12-07,Robust mean-variance,SPY,0.055242
-2026-12-07,Robust mean-variance,EFA,0.012625
+2026-12-04,Robust mean-variance,DBC,0.166170
+2026-12-07,Robust mean-variance,SPY,0.054973
+2026-12-07,Robust mean-variance,EFA,0.010842
 2026-12-07,Robust mean-variance,EEM,0.000000
 2026-12-07,Robust mean-variance,VNQ,0.000000
 2026-12-07,Robust mean-variance,TLT,0.000000
-2026-12-07,Robust mean-variance,IEF,0.765761
+2026-12-07,Robust mean-variance,IEF,0.769591
 2026-12-07,Robust mean-variance,LQD,0.000000
 2026-12-07,Robust mean-variance,GLD,0.000000
-2026-12-07,Robust mean-variance,DBC,0.166371
-2026-12-08,Robust mean-variance,SPY,0.055487
-2026-12-08,Robust mean-variance,EFA,0.012629
+2026-12-07,Robust mean-variance,DBC,0.164593
+2026-12-08,Robust mean-variance,SPY,0.055218
+2026-12-08,Robust mean-variance,EFA,0.010845
 2026-12-08,Robust mean-variance,EEM,0.000000
 2026-12-08,Robust mean-variance,VNQ,0.000000
 2026-12-08,Robust mean-variance,TLT,0.000000
-2026-12-08,Robust mean-variance,IEF,0.764896
+2026-12-08,Robust mean-variance,IEF,0.768732
 2026-12-08,Robust mean-variance,LQD,0.000000
 2026-12-08,Robust mean-variance,GLD,0.000000
-2026-12-08,Robust mean-variance,DBC,0.166988
+2026-12-08,Robust mean-variance,DBC,0.165205
+2026-12-09,Robust mean-variance,SPY,0.055005
+2026-12-09,Robust mean-variance,EFA,0.010824
+2026-12-09,Robust mean-variance,EEM,0.000000
+2026-12-09,Robust mean-variance,VNQ,0.000000
+2026-12-09,Robust mean-variance,TLT,0.000000
+2026-12-09,Robust mean-variance,IEF,0.768635
+2026-12-09,Robust mean-variance,LQD,0.000000
+2026-12-09,Robust mean-variance,GLD,0.000000
+2026-12-09,Robust mean-variance,DBC,0.165536
 2026-10-14,Benchmark: US stocks (SPY),SPY,1.000000
 2026-10-14,Benchmark: US stocks (SPY),EFA,0.000000
 2026-10-14,Benchmark: US stocks (SPY),EEM,0.000000
@@ -1754,6 +1790,15 @@ date,strategy,ticker,weight
 2026-12-08,Benchmark: US stocks (SPY),LQD,0.000000
 2026-12-08,Benchmark: US stocks (SPY),GLD,0.000000
 2026-12-08,Benchmark: US stocks (SPY),DBC,0.000000
+2026-12-09,Benchmark: US stocks (SPY),SPY,1.000000
+2026-12-09,Benchmark: US stocks (SPY),EFA,0.000000
+2026-12-09,Benchmark: US stocks (SPY),EEM,0.000000
+2026-12-09,Benchmark: US stocks (SPY),VNQ,0.000000
+2026-12-09,Benchmark: US stocks (SPY),TLT,0.000000
+2026-12-09,Benchmark: US stocks (SPY),IEF,0.000000
+2026-12-09,Benchmark: US stocks (SPY),LQD,0.000000
+2026-12-09,Benchmark: US stocks (SPY),GLD,0.000000
+2026-12-09,Benchmark: US stocks (SPY),DBC,0.000000
 2026-10-14,Benchmark: 60/40 stocks/bonds,SPY,0.600000
 2026-10-14,Benchmark: 60/40 stocks/bonds,EFA,0.000000
 2026-10-14,Benchmark: 60/40 stocks/bonds,EEM,0.000000
@@ -2105,3 +2150,12 @@ date,strategy,ticker,weight
 2026-12-08,Benchmark: 60/40 stocks/bonds,LQD,0.000000
 2026-12-08,Benchmark: 60/40 stocks/bonds,GLD,0.000000
 2026-12-08,Benchmark: 60/40 stocks/bonds,DBC,0.000000
+2026-12-09,Benchmark: 60/40 stocks/bonds,SPY,0.593339
+2026-12-09,Benchmark: 60/40 stocks/bonds,EFA,0.000000
+2026-12-09,Benchmark: 60/40 stocks/bonds,EEM,0.000000
+2026-12-09,Benchmark: 60/40 stocks/bonds,VNQ,0.000000
+2026-12-09,Benchmark: 60/40 stocks/bonds,TLT,0.000000
+2026-12-09,Benchmark: 60/40 stocks/bonds,IEF,0.406661
+2026-12-09,Benchmark: 60/40 stocks/bonds,LQD,0.000000
+2026-12-09,Benchmark: 60/40 stocks/bonds,GLD,0.000000
+2026-12-09,Benchmark: 60/40 stocks/bonds,DBC,0.000000
