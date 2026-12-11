@@ -8,12 +8,12 @@ Questions about the virtual portfolios, answered in SQL on the robot's records (
 
 | strategy | total return pct | annual volatility pct | max drawdown pct | best day pct | worst day pct | trading days |
 |---|---|---|---|---|---|---|
-| Minimum variance | 0.11 | 5.1 | -2.51 | 0.85 | -0.82 | 39 |
-| Robust mean-variance | -0.59 | 4.8 | -3 | 0.74 | -0.8 | 39 |
-| Equal weight | -2.1 | 11.3 | -6.51 | 2.03 | -1.53 | 39 |
-| Benchmark: 60/40 stocks/bonds | -2.68 | 13.6 | -6.07 | 2.72 | -2.53 | 39 |
-| Benchmark: US stocks (SPY) | -5.92 | 24.3 | -10.77 | 4.71 | -4.41 | 39 |
-| Markowitz | -8.86 | 12.8 | -12.19 | 1.27 | -1.88 | 39 |
+| Minimum variance | 0 | 5 | -2.51 | 0.85 | -0.82 | 40 |
+| Robust mean-variance | -0.8 | 4.8 | -3 | 0.74 | -0.8 | 40 |
+| Equal weight | -3.85 | 12 | -6.51 | 2.03 | -1.79 | 40 |
+| Benchmark: 60/40 stocks/bonds | -4.26 | 14 | -6.07 | 2.72 | -2.53 | 40 |
+| Benchmark: US stocks (SPY) | -8.68 | 25 | -10.77 | 4.71 | -4.41 | 40 |
+| Markowitz | -10.99 | 13.7 | -12.19 | 1.27 | -2.34 | 40 |
 
 ## Behaviour against the US stock market
 
@@ -21,11 +21,11 @@ Questions about the virtual portfolios, answered in SQL on the robot's records (
 
 | strategy | days beating market pct | downside capture pct | upside capture pct | market down days |
 |---|---|---|---|---|
-| Minimum variance | 51 | -3 | -3 | 20 |
-| Robust mean-variance | 49 | 1 | -1 | 20 |
-| Equal weight | 54 | 42 | 45 | 20 |
-| Benchmark: 60/40 stocks/bonds | 49 | 54 | 57 | 20 |
-| Markowitz | 49 | 56 | 21 | 20 |
+| Minimum variance | 53 | -2 | -3 | 21 |
+| Robust mean-variance | 50 | 2 | -1 | 21 |
+| Equal weight | 55 | 44 | 45 | 21 |
+| Benchmark: 60/40 stocks/bonds | 50 | 54 | 57 | 21 |
+| Markowitz | 50 | 58 | 21 | 21 |
 
 ## Monthly returns (%)
 
@@ -33,12 +33,12 @@ Questions about the virtual portfolios, answered in SQL on the robot's records (
 
 | strategy | 2026-10 | 2026-11 | 2026-12 |
 |---|---|---|---|
-| Benchmark: 60/40 stocks/bonds | -0.27 | -1.73 | -0.7 |
-| Benchmark: US stocks (SPY) | -1.9 | -3.02 | -1.11 |
-| Equal weight | -0.02 | -2.88 | 0.82 |
-| Markowitz | -1.63 | -8.33 | 1.07 |
-| Minimum variance | 1.8 | -1.68 | 0.02 |
-| Robust mean-variance | 1.61 | -2.26 | 0.09 |
+| Benchmark: 60/40 stocks/bonds | -0.27 | -1.73 | -2.31 |
+| Benchmark: US stocks (SPY) | -1.9 | -3.02 | -4.01 |
+| Equal weight | -0.02 | -2.88 | -0.98 |
+| Markowitz | -1.63 | -8.33 | -1.29 |
+| Minimum variance | 1.8 | -1.68 | -0.09 |
+| Robust mean-variance | 1.61 | -2.26 | -0.12 |
 
 ## Concentration today
 
@@ -47,11 +47,11 @@ Questions about the virtual portfolios, answered in SQL on the robot's records (
 | strategy | largest holding | largest weight pct | effective holdings |
 |---|---|---|---|
 | Benchmark: US stocks (SPY) | SPY | 100 | 1 |
-| Minimum variance | IEF | 81.6 | 1.5 |
-| Robust mean-variance | IEF | 76.9 | 1.6 |
-| Benchmark: 60/40 stocks/bonds | SPY | 59.3 | 1.9 |
-| Markowitz | DBC | 50.2 | 2.3 |
-| Equal weight | GLD | 11.8 | 9 |
+| Minimum variance | IEF | 81.9 | 1.4 |
+| Robust mean-variance | IEF | 77.2 | 1.6 |
+| Benchmark: 60/40 stocks/bonds | SPY | 58.5 | 1.9 |
+| Markowitz | DBC | 50.7 | 2.3 |
+| Equal weight | GLD | 11.5 | 9 |
 
 ## What moved
 
@@ -59,15 +59,15 @@ Questions about the virtual portfolios, answered in SQL on the robot's records (
 
 | ticker | last 5 days pct | since start pct |
 |---|---|---|
-| SPY | -1.91 | -5.83 |
-| EEM | -1.6 | -8.37 |
-| DBC | -1.56 | -10.75 |
-| EFA | -0.06 | -0.92 |
-| LQD | 0.73 | 1.79 |
-| VNQ | 0.9 | 6.56 |
-| IEF | 0.94 | 2.42 |
-| TLT | 1.59 | 3.61 |
-| GLD | 5.16 | -6.19 |
+| EEM | -5.86 | -11.48 |
+| SPY | -4.83 | -8.59 |
+| EFA | -3.44 | -4.14 |
+| DBC | -2.17 | -12.01 |
+| GLD | -1.37 | -10.07 |
+| VNQ | -1.35 | 4.52 |
+| LQD | 0.76 | 1.88 |
+| IEF | 1.25 | 2.71 |
+| TLT | 2.1 | 4.22 |
 
 ## Risk forecasts against reality
 
@@ -75,9 +75,9 @@ Questions about the virtual portfolios, answered in SQL on the robot's records (
 
 | strategy | days | expected exceptions | exceptions var99 | exceptions var99 filtered | average var99 filtered pct | worst loss pct |
 |---|---|---|---|---|---|---|
-| Benchmark: 60/40 stocks/bonds | 39 | 0.4 | 2 | 1 | 2.25 | 2.53 |
-| Benchmark: US stocks (SPY) | 39 | 0.4 | 2 | 2 | 3.98 | 4.41 |
-| Equal weight | 39 | 0.4 | 0 | 0 | 1.88 | 1.53 |
-| Markowitz | 39 | 0.4 | 1 | 1 | 2.1 | 1.88 |
-| Minimum variance | 39 | 0.4 | 1 | 0 | 1.05 | 0.82 |
-| Robust mean-variance | 39 | 0.4 | 1 | 0 | 0.89 | 0.8 |
+| Benchmark: 60/40 stocks/bonds | 40 | 0.4 | 2 | 1 | 2.26 | 2.53 |
+| Benchmark: US stocks (SPY) | 40 | 0.4 | 3 | 2 | 4.02 | 4.41 |
+| Equal weight | 40 | 0.4 | 0 | 0 | 1.89 | 1.79 |
+| Markowitz | 40 | 0.4 | 2 | 1 | 2.11 | 2.34 |
+| Minimum variance | 40 | 0.4 | 1 | 0 | 1.04 | 0.82 |
+| Robust mean-variance | 40 | 0.4 | 1 | 0 | 0.89 | 0.8 |
