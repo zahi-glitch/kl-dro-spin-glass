@@ -1,4 +1,4 @@
-"""EVaRia web app: tail risk, credit risk and robust portfolios.
+"""Web app: tail risk, credit risk and robust portfolios.
 
     pip install -e ".[web]"
     streamlit run streamlit_app.py
@@ -7,7 +7,7 @@ import streamlit as st
 
 from webapp import credit_risk, home, live, market_risk, portfolio
 
-st.set_page_config(page_title="EVaRia: risk estimates with a margin for model error", layout="wide")
+st.set_page_config(page_title="Market and credit risk with model-risk bounds", layout="wide")
 
 pages = [
     st.Page(home.render, title="Overview", url_path="overview", default=True),

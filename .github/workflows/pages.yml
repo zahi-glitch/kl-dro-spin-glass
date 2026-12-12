@@ -1,4 +1,4 @@
-# Publish the EVaRia landing dashboard (site/index.html) to GitHub Pages.
+# Publish the landing dashboard (site/index.html) to GitHub Pages.
 # Runs after every robot update (the robot's own pushes do not trigger workflows, hence workflow_run),
 # on pushes that change the results or the site builder, and by hand from the Actions tab.
 # One-time setup: Settings > Pages > Build and deployment > Source: "GitHub Actions".

@@ -1,4 +1,4 @@
-# EVaRia
+# Market and credit risk with model-risk bounds
 
 **Risk estimates with a measured margin for model error.**
 Market risk, credit risk and portfolio construction, with exact worst-case computations, backtested on
@@ -29,23 +29,23 @@ The estimate rests on two or three days of data. With one of them slightly diffe
 different. **How much could the estimate be wrong, given that so little data supports it?** Standard risk
 reports do not say.
 
-## What EVaRia does
+## The method
 
-EVaRia answers that question, and turns the answer into a number.
+This project answers that question, and turns the answer into a number.
 
 1. **Start from the data.** Each of the last 250 days counts equally.
 2. **Allow the data to be somewhat wrong.** Consider every reweighting of those days that is still
    statistically consistent with what was observed. A single budget, measured in *relative entropy*
    (Kullback–Leibler divergence), limits how far the weights may move.
 3. **Report the worst case.** The worst reweighting always gives more weight to the bad days, in proportion
-   to e<sup>loss/λ</sup>. EVaRia computes it **exactly**, in milliseconds.
+   to e<sup>loss/λ</sup>. It is computed **exactly**, in milliseconds.
 
 For the example above, with a budget set to a 95% confidence level, the worst case is **3.60%** instead of
 3.15%. The difference, 0.45 percentage points, is the **model-risk margin**: the part of the risk that comes
 from having little data, not from the market.
 
 This does not predict crises. In 2008 both numbers were exceeded many times (on 26 and 22 days), because
-the market changed regime. EVaRia handles that separately, by rescaling the past to today's volatility; the
+the market changed regime. That is handled separately, by rescaling the past to today's volatility; the
 two corrections are compared in [section 1](#1-market-risk-how-wrong-can-a-var-estimate-be).
 
 ## What is in the repository
@@ -92,14 +92,14 @@ light, Acerbi–Székely): [`results/risk/summary.md`](results/risk/summary.md).
 ## 2. Credit risk: how bad can a bad year be?
 
 A loan book loses money when borrowers default, and defaults come in waves because borrowers share the same
-economy. EVaRia uses the one-factor model behind the Basel capital rules: each borrower defaults when a common
+economy. The project uses the one-factor model behind the Basel capital rules: each borrower defaults when a common
 economic factor and its own shock together fall below a threshold set by its default probability.
 
 - **Check against Basel.** For 5,000 equal loans, the simulated capital matches the Basel formula across
   ratings (5.93% against 5.86% at a 1% default probability), as it should: the formula assumes many small loans.
 - **What the formula misses.** For a 500-loan corporate book with unequal loan sizes, the simulated 99.9% loss
   is 5.94% of the book against 5.58% from the formula. The 0.36-point gap is concentration in a few large loans.
-- **Losses seen once in 10,000 years.** Plain simulation almost never produces them. EVaRia simulates a model
+- **Losses seen once in 10,000 years.** Plain simulation almost never produces them. The simulation uses a model
   in which they are common (a recession, and higher default probabilities) and corrects for the change exactly
   (importance sampling, Glasserman and Li 2005). With 20,000 scenarios the error is 1–2%, against 64% for plain
   simulation: a variance reduction of about 2,400. The simulation core is written in C++.
@@ -111,7 +111,7 @@ Full report: [`results/credit/summary.md`](results/credit/summary.md).
 ## 3. Portfolios: how much should past returns be trusted?
 
 Markowitz portfolios trust past average returns fully, and react strongly to their noise. Minimum-variance
-portfolios ignore them. EVaRia's robust portfolio minimises the worst-case risk over the same budget as above,
+portfolios ignore them. The robust portfolio minimises the worst-case risk over the same budget as above,
 so the budget sets **how much past returns are trusted**: small budget, close to Markowitz; large budget,
 close to minimum variance.
 
@@ -219,12 +219,9 @@ tests/
 The worst case over a relative-entropy budget is a supremum over probability distributions, the same
 mathematical object as a free energy in statistical mechanics. Kistler, Schmidt and Sebastiani (2023) showed
 that, in a model from spin-glass theory, this supremum equals an infimum over a few numbers (a *Parisi-type
-formula*), with one parameter acting as the price of the entropy budget. EVaRia applies that duality to data.
+formula*), with one parameter acting as the price of the entropy budget. This project applies that duality to data.
 For the worst average loss (EVaR) the dual has one parameter; for the mean–variance risk of section 3, two.
 That is why each worst case is exact and takes milliseconds.
-
-*The name* comes from **EVaR**, the entropic value-at-risk: the worst average loss within a relative-entropy
-budget of the data.
 
 ## Next steps
 

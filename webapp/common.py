@@ -1,4 +1,4 @@
-"""Shared pieces of the EVaRia web app: paths, data loaders, formatting and chart colours."""
+"""Shared pieces of the web app: paths, data loaders, formatting and chart colours."""
 from __future__ import annotations
 
 import json

@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "evaria"
 version = "0.1.0"
-description = "EVaRia: exact, distributionally robust risk models. VaR/ES with model risk, credit tail simulation and robust portfolios"
+description = "Exact, distributionally robust risk models. VaR/ES with model risk, credit tail simulation and robust portfolios"
 readme = "README.md"
 requires-python = ">=3.9"
 dependencies = ["numpy>=1.22", "scipy>=1.8", "pandas>=1.5"]

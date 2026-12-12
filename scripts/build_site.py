@@ -1,4 +1,4 @@
-"""Build the EVaRia landing dashboard for GitHub Pages: one static page, data embedded, charts in Vega-Lite.
+"""Build the landing dashboard for GitHub Pages: one static page, data embedded, charts in Vega-Lite.
 
 Reads the committed results (results/) and the robot's records (paper_trading/), so it needs only pandas.
 Run by .github/workflows/pages.yml after every robot update; locally:
@@ -155,7 +155,7 @@ def build() -> str:
 
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>EVaRia: risk estimates with a margin for model error</title>
+<title>Market and credit risk with model-risk bounds</title>
 <meta name="description" content="Market risk, credit risk and portfolio models that measure their own model risk, with exact worst-case computations, backtested and monitored live.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -184,9 +184,9 @@ footer{{margin:56px 0 36px;color:var(--muted);font-size:.86rem;border-top:1px so
 a{{color:var(--accent)}}
 </style></head><body><div class="wrap">
 <header>
-  <h1>EVaRia</h1>
+  <h1>Market and credit risk with model-risk bounds</h1>
   <p class="sub">Risk estimates with a measured margin for model error.</p>
-  <p class="lead">A value-at-risk estimated from one year of data rests on two or three bad days. EVaRia asks how
+  <p class="lead">A value-at-risk estimated from one year of data rests on two or three bad days. This project asks how
   much the estimate could be wrong for that reason: it considers every reweighting of the past that the data cannot
   rule out, within one budget, and reports the worst case, computed exactly. The same idea covers market risk,
   credit risk and portfolio construction, backtested on 1990–2018 data and monitored live every trading day.</p>
@@ -233,7 +233,7 @@ worst case over a KL ball around the last two years of returns; the Parisi-type 
 {table(brows, ["strategy", "annual return", "volatility", "Sharpe", "max drawdown"])}
 <p class="note">Limits: survivorship bias, one dataset, zero risk-free rate. A modest Sharpe gain; the edge is exactness and speed.</p>
 
-<footer>EVaRia · open source on <a href="{REPO}">GitHub</a> · updated {updated} · educational project, not investment
+<footer>Open source on <a href="{REPO}">GitHub</a> · updated {updated} · educational project, not investment
 advice · data: PyPortfolioOpt test prices (MIT), Yahoo Finance for the live run.<br>
 Based on N. Kistler, M. A. Schmidt, G. Sebastiani, <i>On the REM approximation of TAP free energies</i>, J. Phys. A 56 (2023) 294001.</footer>
 </div>

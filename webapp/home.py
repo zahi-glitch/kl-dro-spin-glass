@@ -1,4 +1,4 @@
-"""Overview page: the problem in one example, what EVaRia does, and the main results."""
+"""Overview page: the problem in one example, the method, and the main results."""
 from __future__ import annotations
 
 import pandas as pd
@@ -19,7 +19,7 @@ def example():
 
 
 def render() -> None:
-    st.title("EVaRia")
+    st.title("Market and credit risk with model-risk bounds")
     st.markdown(f"<p style='font-size:1.15rem;color:{common.SLATE};margin-top:-0.6rem'>Risk estimates with a "
                 "measured margin for model error.</p>", unsafe_allow_html=True)
 
@@ -34,21 +34,21 @@ def render() -> None:
         "given that so little data supports it?**")
     right.dataframe(pd.DataFrame({
         "": ["worst day of 2007", "second-worst day", "third-worst day", "historical VaR 99%",
-             "EVaRia worst case (95% confidence)"],
+             "worst case (95% confidence)"],
         "daily loss": [f"{worst[0]:.2f}%", f"{worst[1]:.2f}%", f"{worst[2]:.2f}%", f"{hist:.2f}%", f"{robust:.2f}%"]}),
         hide_index=True, use_container_width=True)
 
-    st.subheader("What EVaRia does")
+    st.subheader("The method")
     a, b, c = st.columns(3)
     a.markdown("**1. Start from the data.**  \nEach of the last 250 days counts equally.")
     b.markdown("**2. Allow the data to be somewhat wrong.**  \nConsider every reweighting of those days that is "
                "still statistically consistent with what was observed, within one budget.")
-    c.markdown("**3. Report the worst case.**  \nThe worst reweighting gives more weight to the bad days. EVaRia "
-               "computes it exactly, in milliseconds.")
+    c.markdown("**3. Report the worst case.**  \nThe worst reweighting gives more weight to the bad days. It is "
+               "computed exactly, in milliseconds.")
     st.info(f"In the example the worst case is **{robust:.2f}%** instead of {hist:.2f}%. The difference, "
             f"{robust - hist:.2f} percentage points, is the **model-risk margin**: risk that comes from having "
             "little data, not from the market. It does not predict crises: in 2008 the market changed regime, which "
-            "EVaRia handles separately by rescaling the past to today's volatility (see *Market risk*).")
+            "is handled separately by rescaling the past to today's volatility (see *Market risk*).")
 
     st.subheader("Results")
     risk, credit, bt = common.load_json("risk/results.json"), common.load_json("credit/results.json"), \
